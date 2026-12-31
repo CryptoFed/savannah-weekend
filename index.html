@@ -77,10 +77,20 @@ footer{background:var(--deep);color:var(--soft);font-size:15px;padding:16px max(
 .links{display:flex;flex-wrap:wrap;gap:0 20px}
 .stops li p a,.todo p a,.areas p a,.cols p a{font-weight:700;white-space:nowrap}
 .links a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--rose)}
-.eat{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}
+.pic{float:right;width:118px;margin:4px 0 10px 18px;padding:0;border:0;background:none;cursor:pointer;color:var(--soft);font-size:15px;line-height:1.2}
+.pic img{display:block;width:100%;height:auto;border-radius:59px 59px 3px 3px;border:2px solid var(--moss);margin-bottom:6px}
+.stops>li>div{display:flow-root}
+#pic{width:min(94vw,760px);max-height:92dvh;padding:0;border:0;border-radius:4px;background:var(--deep);color:var(--moon);overflow:auto}
+#pic::backdrop{background:#0d040fdd}
+#pic img{display:block;width:100%;height:auto;max-height:64dvh;object-fit:contain}
+#pic p{padding:14px 18px 0;font-size:18px}
+#pic small{display:block;padding:6px 18px 0;font-size:15px;color:var(--soft)}
+#pic button{min-height:48px;padding:0 18px;margin:6px 0 8px;border:0;background:none;color:var(--rose);font-weight:700;cursor:pointer}
+.eat{clear:both;list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}
 .eat li{display:grid;grid-template-columns:48px minmax(0,1fr) auto;align-items:center;background:var(--plum);border-radius:4px;padding:6px 14px 6px 4px}
 .eat span{color:var(--soft);display:block;line-height:1.3}
 .eat a{min-height:44px;display:flex;align-items:center;font-weight:700;color:var(--rose);padding-left:12px}
+.eat span a{display:inline;padding:0}
 .heart{width:48px;height:48px;border:0;background:none;cursor:pointer;display:grid;place-items:center}
 .heart svg{width:25px;fill:none;stroke:var(--soft);stroke-width:2}
 .heart[aria-pressed=true] svg{fill:var(--rose);stroke:var(--rose)}
@@ -123,7 +133,7 @@ footer{background:var(--deep);color:var(--soft);font-size:15px;padding:16px max(
 .cols h3{margin-bottom:8px}
 .cols ul{margin:0;padding-left:20px}
 .temp{font:600 52px/1 "Grenze Gotisch",Georgia,serif;color:var(--moon)!important;margin-bottom:8px}
-@media(max-width:560px){.stops>li{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr) 48px 92px;gap:10px}}
+@media(max-width:560px){.pic{margin-top:-26px;width:112px}.stops>li{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr) 48px 92px;gap:10px}}
 .main{padding-bottom:max(4px,env(safe-area-inset-bottom))}
 footer{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
 </style>
@@ -173,6 +183,7 @@ footer{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
 <div><h3>Food rule</h3><p>No BBQ, no seafood. Each area has a few options, so we'll pick once we're there.</p></div>
 </div></div></section>
 </main>
+<dialog id="pic" aria-label="Photo"><div id="pic-in"></div><button>Close</button></dialog>
 <footer><p class="in" id="save" role="status"></p></footer>
 <script>
 {
@@ -189,7 +200,7 @@ const sky={fri:'at dawn, with the sun coming up',sat:'in morning mist',sun:'unde
 const days=[
 {id:'fri',d:'Fri',n:8,date:[2027,0,8],t:'Drive up and laugh',s:'An easy first night. The drive is about 7.5 hours, plus stops.',stops:[
  {t:'5:00 AM',h:'Leave Naples',p:'Pack snacks and trade off driving.'},
- {t:'About 12:45 PM',h:'Never Not Goth',p:'Oglethorpe Mall, 7804 Abercorn. A stop on the way in. Listed open 11 to 8 on Fridays.',l:[[map('Never Not Goth 7804 Abercorn St'),'Map']]},
+ {t:'About 12:45 PM',h:'Never Not Goth',pic:'mall',p:'Oglethorpe Mall, 7804 Abercorn. A stop on the way in. Listed open 11 to 8 on Fridays.',l:[[map('Never Not Goth 7804 Abercorn St'),'Map']]},
  {t:'About 1:15 PM',h:'Lunch by the mall',eat:[['deli','Midtown Deli & Bagel Shop','Across from the mall. Casual sandwiches. One listing says it closes at 2, so call first','Midtown Deli and Bagel Shop 7805 Abercorn St'],['chilis','Chili\'s','Across from the mall. Burgers and Tex-Mex','Chili\'s 7805 Abercorn St'],['court','Mall food court','Fastest if we\'re running late','Oglethorpe Mall 7804 Abercorn St']]},
  {t:'About 2:15 PM',h:'Check in at The Bluff',p:'Hilton lists check-in at 3, so call ahead about an early room: (912) 629-2001. If it isn\'t ready, ask to leave the bags. Park at Robinson Garage, then rest.',l:[[map('The Bluff Savannah 630 W Bay St'),'Hotel map'],[map('Robinson Parking Garage 132 Montgomery St'),'Garage map']]},
  {t:'4:45 PM',h:'Starland oddities',p:'Take the car, then everything until the show is close by. Graveface Records & Curiosities is at 5 W 40th St and Starland Strange & Bazaar is at 17 W 41st St. Both are listed open until 8 on Fridays.',l:[[map('Graveface Records 5 W 40th St'),'Graveface Records'],[map('Starland Strange and Bazaar 17 W 41st St'),'Starland Strange']]},
@@ -197,9 +208,9 @@ const days=[
  {t:'7:15 PM',h:'Drinks before the show',p:'Pick one. Kava can make you drowsy, so whoever is driving should skip it. Kava House closing times vary by listing, so call (912) 777-0492 that day.',l:[['https://kavahousesav.com/','Kava House site'],['https://www.waterwitchtiki.com/menu/','Water Witch menu']],eat:[['kava','Kava House','1915 Bull St. Kava, teas and snacks. Ask what\'s in each drink','Kava House 1915 Bull St'],['witch','Water Witch Tiki','2220 Bull St. Tiki lounge with non-alcoholic drinks listed around $7. 21+, so bring ID','Water Witch Tiki 2220 Bull St']]},
  {t:'8:15 PM',h:'Big Awesome Improv Comedy',p:'Front Porch Improv, 210 W Victory Dr. Tickets booked. The show starts at 8:30. Free parking on Barnard and Jefferson.',l:[[map('Front Porch Improv 210 W Victory Dr'),'Map']]}]},
 {id:'sat',d:'Sat',n:9,date:[2027,0,9],t:'Oaks, graves and a night out',s:'The big one. Take the car until late afternoon, then stay downtown on foot.',stops:[
- {t:'9:00 AM',h:'Forsyth Farmers\' Market',p:'At the south end of Forsyth Park, every Saturday 9 AM to 1 PM. Get breakfast here and see the big white fountain. Leave by 10:15. Worn out from Friday? Skip it and go straight to Wormsloe.',l:[['https://www.forsythfarmersmarket.com/','Market info'],[map('Forsyth Farmers Market Forsyth Park'),'Map']]},
- {t:'10:45 AM',h:'Wormsloe',p:'The famous avenue of oaks. $12 each plus tax, listed open 9 AM to 4:45 PM. Leave by 12:30 for the cemetery.',l:[[map('Wormsloe State Historic Site 7601 Skidaway Rd'),'Map']]},
- {t:'1:00 PM',h:'Bonaventure Cemetery tour',p:'330 Bonaventure Rd. Tickets booked. About an hour long. Meet at the Colonial Monument Garden: follow the blue signs inside, and we can drive right up to it. Parking is free. Bring water and good bug spray, and wear shoes for grass and gravel.',l:[['https://www.bonaventurehistorical.org/visit/','Tour info'],[map('Bonaventure Cemetery 330 Bonaventure Rd'),'Map']]},
+ {t:'9:00 AM',h:'Forsyth Farmers\' Market',pic:'forsyth',p:'At the south end of Forsyth Park, every Saturday 9 AM to 1 PM. Get breakfast here and see the big white fountain. Leave by 10:15. Worn out from Friday? Skip it and go straight to Wormsloe.',l:[['https://www.forsythfarmersmarket.com/','Market info'],[map('Forsyth Farmers Market Forsyth Park'),'Map']]},
+ {t:'10:45 AM',h:'Wormsloe',pic:'wormsloe',p:'The famous avenue of oaks. $12 each plus tax, listed open 9 AM to 4:45 PM. Leave by 12:30 for the cemetery.',l:[[map('Wormsloe State Historic Site 7601 Skidaway Rd'),'Map']]},
+ {t:'1:00 PM',h:'Bonaventure Cemetery tour',pic:'bona',p:'330 Bonaventure Rd. Tickets booked. About an hour long. Meet at the Colonial Monument Garden: follow the blue signs inside, and we can drive right up to it. Parking is free. Bring water and good bug spray, and wear shoes for grass and gravel.',l:[['https://www.bonaventurehistorical.org/visit/','Tour info'],[map('Bonaventure Cemetery 330 Bonaventure Rd'),'Map']]},
  {t:'About 2:15 PM',h:'Lunch near Bonaventure',eat:[['finches','Finches Sandwiches & Sundries','Sandwiches about $11 to $17. Closing times vary from 3 to 8, so call (912) 509-8053','Finches Sandwiches and Sundries Thunderbolt'],['coaches','Coach\'s Corner','Sports bar. Calzone $12, stromboli $13','Coach\'s Corner 3016 E Victory Dr']]},
  {t:'About 3:45 PM',h:'Ordinary Magic',p:'509 Barnard St. Crystals and magical things. Listed open until 6.',l:[[map('Ordinary Magic 509 Barnard St'),'Map']]},
  {t:'About 4:30 PM',h:'conjüre, then rest',p:'35 Montgomery St, on the same street as the garage. Listed open noon to 7, but call first: (912) 712-3356.',l:[[map('conjure 35 Montgomery St'),'Map']]},
@@ -207,21 +218,34 @@ const days=[
  {t:'About 9:00 PM',h:'Mocktails at Alley Cat Lounge',p:'207 W Broughton Ln, a basement bar down an alley. Ask for the zero-proof drinks. Open 4 PM to 2 AM, first come, first served. Take a $5 Gest Cart back, call or text (912) 813-8510.',l:[['https://www.alleycatsavannah.com/','Website'],[map('Alley Cat Lounge 207 W Broughton Ln'),'Map']]}]},
 {id:'sun',d:'Sun',n:10,date:[2027,0,10],t:'Strange shops and a ghost tour',s:'Out by 10, ghosts after dinner.',stops:[
  {t:'10:00 AM',h:'Leave the hotel',p:'The shuttle doesn\'t start until 2, so drive over, park once downtown and walk. No breakfast today. Lunch is at 2, so grab a snack at The Paris Market.'},
- {t:'10:15 AM',h:'Colonial Park Cemetery',p:'200 Abercorn St, listed open from 8 AM. Free.',l:[[map('Colonial Park Cemetery 200 Abercorn St'),'Map']]},
+ {t:'10:15 AM',h:'Colonial Park Cemetery',pic:'colonial',p:'200 Abercorn St, listed open from 8 AM. Free.',l:[[map('Colonial Park Cemetery 200 Abercorn St'),'Map']]},
  {t:'11:00 AM',h:'Downtown shops',p:'Start with The Paris Market (coffee and pastries too), The Olfactory Co. and XIII West York, all listed open from 11. House of Strut and Avalon Exchange open at noon.',l:[[map('House of Strut 20 W State St'),'House of Strut'],[map('The Olfactory Co 15 W York St'),'Olfactory Co.'],[map('XIII West York 13 W York St'),'XIII West York'],[map('Avalon Exchange 20 E Broughton St'),'Avalon Exchange'],[map('The Paris Market 36 W Broughton St'),'Paris Market']]},
  {t:'2:00 PM',h:'Lunch downtown',eat:[['duck','Little Duck Diner','About $11 to $23 a plate. No reservations until dinner','Little Duck Diner 150 W Saint Julian St'],['collins','The Collins Quarter','About $14 to $22 a plate. Listed open until 3','The Collins Quarter 151 Bull St']]},
- {t:'3:00 PM',h:'Cathedral Basilica of St. John the Baptist',p:'Self-guided, no ticket needed, $3 each suggested. Sunday visits run 1 to 4:30 PM.',l:[['https://savannahcathedral.org/visit/','Visitor info'],[map('Cathedral Basilica of St. John the Baptist'),'Map']]},
- {t:'About 3:45 PM',h:'E. Shaver, Bookseller',p:'326 Bull St, a short walk from the Cathedral. A cozy independent bookstore, open noon to 5 on Sundays. Use this address, since there\'s a second store about a mile away.',l:[['https://eshaverbooks.com/','Website'],[map('E. Shaver Bookseller 326 Bull St'),'Map']]},
+ {t:'3:00 PM',h:'Cathedral Basilica of St. John the Baptist',pic:'cathedral',p:'Self-guided, no ticket needed, $3 each suggested. Sunday visits run 1 to 4:30 PM.',l:[['https://savannahcathedral.org/visit/','Visitor info'],[map('Cathedral Basilica of St. John the Baptist'),'Map']]},
+ {t:'About 3:45 PM',h:'E. Shaver, Bookseller',pic:'shaver',p:'326 Bull St, a short walk from the Cathedral. A cozy independent bookstore, open noon to 5 on Sundays. Use this address, since there\'s a second store about a mile away.',l:[['https://eshaverbooks.com/','Website'],[map('E. Shaver Bookseller 326 Bull St'),'Map']]},
  {t:'About 4:30 PM',h:'Rest at the hotel',p:'A break before dinner and ghosts.'},
  {t:'6:00 PM',h:'Dinner',eat:[['vinnie','Vinnie Van GoGo\'s','Thin-crust pizza, slices listed around $5. Open until 10. Bring cash','Vinnie Van GoGo\'s 317 W Bryan St'],['treylor','Treylor Park','Casual, listed open until 1 AM','Treylor Park 115 E Bay St'],['zunzi','Zunzi\'s','Casual, listed open until 11','Zunzi\'s 236 Drayton St']]},
- {t:'7:40 PM',h:'Ghosts & Gravestones trolley tour',p:'Simply Savannah Depot, 301 E River St. Tickets booked for 8:00. Check in by 7:40 with the ticket on the phone, since being late can cost us the seats. It runs about 1 hour 20 minutes, with a stop inside the Andrew Low House. The shuttle runs until 10 and Gest Carts until 11:30.',l:[['https://www.ghostsandgravestones.com/savannah','Tour info'],[map('Ghosts and Gravestones 301 E River St'),'Map']]}]},
+ {t:'7:40 PM',h:'Ghosts & Gravestones trolley tour',pic:'trolley',p:'Simply Savannah Depot, 301 E River St. Tickets booked for 8:00. Check in by 7:40 with the ticket on the phone, since being late can cost us the seats. It runs about 1 hour 20 minutes, with a stop inside the Andrew Low House. The shuttle runs until 10 and Gest Carts until 11:30.',l:[['https://www.ghostsandgravestones.com/savannah','Tour info'],[map('Ghosts and Gravestones 301 E River St'),'Map']]}]},
 {id:'mon',d:'Mon',n:11,date:[2027,0,11],t:'One last curiosity',s:'Breakfast, the museum, then on the road at 3.',stops:[
  {t:'10:00 AM',h:'Check out',p:'Checkout is by 11. Keep the bags out of sight in the trunk.'},
- {t:'10:15 AM',h:'Breakfast at Clary\'s Cafe',p:'404 Abercorn St. Old-school diner, breakfasts about $13 to $16. Open 8 AM to 2 PM.',l:[['https://claryscafe.com/','Menu'],[map('Clary\'s Cafe 404 Abercorn St'),'Map']]},
- {t:'Noon',h:'Graveface Museum',p:'410 E Lower Factors Walk. True crime and oddities. Tickets bought, with no set time, so we can walk in whenever it\'s open. Listed open noon to 5 on Mondays. Show the order email at the door. Allow 1.5 to 2 hours.',l:[['https://gravefacemuseum.com/savannah-tickets','Museum info'],[map('Graveface Museum 410 E Lower Factors Walk'),'Map']]},
- {t:'2:00 PM',h:'River Street and food for the road',p:'The river is right by the museum. Grab something to go before the drive.',l:[[map('River Street'),'River Street']],eat:[['duck2','Little Duck Diner','Casual diner','Little Duck Diner 150 W Saint Julian St'],['zunzi2','Zunzi\'s','Casual, listed open from 11','Zunzi\'s 236 Drayton St']]},
+ {t:'10:15 AM',h:'Breakfast at Clary\'s Cafe',pic:'clarys',p:'404 Abercorn St. Old-school diner, breakfasts about $13 to $16. Open 8 AM to 2 PM.',l:[['https://claryscafe.com/','Menu'],[map('Clary\'s Cafe 404 Abercorn St'),'Map']]},
+ {t:'Noon',h:'Graveface Museum',pic:'factors',p:'410 E Lower Factors Walk. True crime and oddities. Tickets bought, with no set time, so we can walk in whenever it\'s open. Listed open noon to 5 on Mondays. Show the order email at the door. Allow 1.5 to 2 hours.',l:[['https://gravefacemuseum.com/savannah-tickets','Museum info'],[map('Graveface Museum 410 E Lower Factors Walk'),'Map']]},
+ {t:'2:00 PM',h:'River Street and food for the road',pic:'river',p:'The river is right by the museum. Grab something to go before the drive.',l:[[map('River Street'),'River Street']],eat:[['duck2','Little Duck Diner','Casual diner','Little Duck Diner 150 W Saint Julian St'],['zunzi2','Zunzi\'s','Casual, listed open from 11','Zunzi\'s 236 Drayton St']]},
  {t:'3:00 PM',h:'Drive home',p:'Back in Naples around 11 PM with stops. Trade off driving and stop if either of us gets sleepy.'}]}
 ];
+// what each place looks like: short clue, caption, size, year, photographer, license, links
+const pics={
+ mall:['Tall mall sign','The Oglethorpe Mall sign. Never Not Goth is inside.',960,640,2023,'Michael Rivera','CC BY-SA 4.0','https://creativecommons.org/licenses/by-sa/4.0','https://commons.wikimedia.org/wiki/File:Oglethorpe_Mall_(NE_face).jpg'],
+ forsyth:['White fountain','The fountain is at the north end of the park. The market is at the south end.',960,720,2010,'Jennifer Morrow from San Francisco','CC BY 2.0','https://creativecommons.org/licenses/by/2.0','https://commons.wikimedia.org/wiki/File:Forsyth_Park_Fountain_(1).jpg'],
+ wormsloe:['Stone arch','The stone arch at the entrance, with the oaks starting right behind it.',960,720,2011,'Ebyabe','CC BY-SA 3.0','https://creativecommons.org/licenses/by-sa/3.0','https://commons.wikimedia.org/wiki/File:GA_Savannah_Wormsloe_gate01.jpg'],
+ bona:['Statues on the gate','The entrance gate, with a statue on top of each post.',960,640,2018,'Bubba73','CC BY-SA 3.0','https://creativecommons.org/licenses/by-sa/3.0','https://commons.wikimedia.org/wiki/File:Bonaventure_Cemetery,_Savannah,_GA,_US.jpg'],
+ colonial:['Eagle on the arch','The stone entrance arch, with a big eagle on top.',825,1100,2011,'Ebyabe','CC BY-SA 3.0','https://creativecommons.org/licenses/by-sa/3.0','https://commons.wikimedia.org/wiki/File:GA_Savannah_HD_Colonial_Park_Cem_entr01.jpg'],
+ cathedral:['White, two spires','A white front with two tall spires.',825,1100,2024,'Gsink','CC0','https://creativecommons.org/publicdomain/zero/1.0/deed.en','https://commons.wikimedia.org/wiki/File:Cathedral_Basilica_of_St._John_the_Baptist.jpg'],
+ shaver:['Behind the big oak','326 Bull St, a tall pink-tan house behind a big oak. Look for the shop\'s sign and door once we\'re there.',825,1100,2021,'JeffersonLH','CC BY-SA 4.0','https://creativecommons.org/licenses/by-sa/4.0','https://commons.wikimedia.org/wiki/File:Eliza_Ann_Jewett_House.jpg'],
+ trolley:['Black trolley','The tour\'s black trolley. We board at 301 E River St.',960,640,2017,'Michael Rivera','CC BY-SA 4.0','https://creativecommons.org/licenses/by-sa/4.0','https://commons.wikimedia.org/wiki/File:Ghosts_%26_Gravestones_bus,_Savannah.jpg'],
+ clarys:['Checkered floor','Inside Clary\'s. We couldn\'t find a free photo of the front, so go by 404 Abercorn St.',960,720,2019,'Seasider53','CC BY-SA 4.0','https://creativecommons.org/licenses/by-sa/4.0','https://commons.wikimedia.org/wiki/File:Clary%27s_Cafe_Savannah.jpg'],
+ factors:['Cobblestone alley','Factors Walk, the cobblestone alley behind River Street. This is a few blocks west, so keep going east to 410.',960,720,2023,'Pokemonprime','CC BY 4.0','https://creativecommons.org/licenses/by/4.0','https://commons.wikimedia.org/wiki/File:View_of_buildings_along_Factors_Walk,_Savannah,_Georgia.jpg'],
+ river:['Old brick fronts','The old warehouses along River Street.',960,720,2023,'Pokemonprime','CC BY 4.0','https://creativecommons.org/licenses/by/4.0','https://commons.wikimedia.org/wiki/File:Buildings_facing_River_Street,_Savannah,_Georgia.jpg']};
 const todo=[
  ['improv','Buy improv tickets',`Friday, 8:30 PM, two tickets, $45 total.`],
  ['bona','Get Bonaventure tour tickets',`Saturday, 1 PM, free. Have the ticket codes ready on the phone.`],
@@ -247,7 +271,7 @@ function show(id,move){
   const d=days.find(x=>x.id===id)||days[0];
   $('tabs').innerHTML=days.map(x=>`<button role="tab" id="t-${x.id}" aria-controls="day" aria-selected="${x===d}" tabindex="${x===d?0:-1}" data-day="${x.id}"><b>${x.d}</b>Jan ${x.n}</button>`).join('');
   $('day').setAttribute('aria-labelledby','t-'+d.id);
-  $('day').innerHTML=`<h2>${d.t}</h2><p class="lead">${d.s}</p><ol class="stops">`+d.stops.map((s,i)=>`<li id="s-${i}"><time>${s.t}</time><div><h3>${s.h}</h3>${s.p?`<p>${tel(s.p)}</p>`:''}${s.l?`<div class="links">${s.l.map(a=>link(...a)).join('')}</div>`:''}${s.eat?`<ul class="eat">${s.eat.map(e=>`<li><button class="heart" data-heart="${e[0]}" aria-label="Favorite ${e[1]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5 15.5 2.5 12 2.5 8.4A4.9 4.9 0 0 1 12 6.600A4.900 4.900 0 0 1 21.500 8.400C21.500 12 19 15.500 12 20.500Z"/></svg></button><div><b>${e[1]}</b><span>${tel(e[2])}</span></div>${link(map(e[3]),'Map')}</li>`).join('')}</ul>`:''}</div></li>`).join('')+'</ol>';
+  $('day').innerHTML=`<h2>${d.t}</h2><p class="lead">${d.s}</p><ol class="stops">`+d.stops.map((s,i)=>`<li id="s-${i}"><time>${s.t}</time><div>${s.pic?`<button class="pic" data-pic="${s.pic}" aria-label="See a bigger photo for ${s.h}"><img src="img/s-${s.pic}.webp" width="320" height="400" alt=""><span>${pics[s.pic][0]}</span></button>`:''}<h3>${s.h}</h3>${s.p?`<p>${tel(s.p)}</p>`:''}${s.l?`<div class="links">${s.l.map(a=>link(...a)).join('')}</div>`:''}${s.eat?`<ul class="eat">${s.eat.map(e=>`<li><button class="heart" data-heart="${e[0]}" aria-label="Favorite ${e[1]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5 15.5 2.5 12 2.5 8.4A4.9 4.9 0 0 1 12 6.600A4.900 4.900 0 0 1 21.500 8.400C21.500 12 19 15.500 12 20.500Z"/></svg></button><div><b>${e[1]}</b><span>${tel(e[2])}</span></div>${link(map(e[3]),'Map')}</li>`).join('')}</ul>`:''}</div></li>`).join('')+'</ol>';
   day=d.id;light(d.id);$('art').setAttribute('aria-label','An avenue of oaks hung with Spanish moss, '+sky[d.id]);
   $('n-days').textContent=`${d.d}, Jan ${d.n}`;document.querySelector('[data-go=days]').href='#'+d.id;
   paint();
@@ -307,6 +331,13 @@ $('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-day]');if
 $('tabs').addEventListener('keydown',e=>{const s={ArrowRight:1,ArrowLeft:-1}[e.key];if(!s)return;const i=days.findIndex(d=>'t-'+d.id===document.activeElement.id);if(i>=0){e.preventDefault();show(days[(i+s+4)%4].id,true)}});
 addEventListener('hashchange',()=>route(location.hash.slice(1)));
 $('day').addEventListener('click',e=>{const b=e.target.closest('[data-heart]');if(b){const k='heart-'+b.dataset.heart;put('marks',k,!S.marks[k])}});
+// the full photo, with who took it
+const pic=$('pic');
+$('day').addEventListener('click',e=>{const b=e.target.closest('[data-pic]');if(!b)return;
+  const k=b.dataset.pic,[,t,w,h,y,by,lic,lu,pg]=pics[k];
+  $('pic-in').innerHTML=`<img src="img/p-${k}.webp" width="${w}" height="${h}" alt="${t}"><p>${t}</p><small>Photo from ${y} by ${link(pg,by)}, ${link(lu,lic)}, resized. It may look a little different now.</small>`;
+  pic.showModal()});
+pic.addEventListener('click',e=>{if(e.target===pic||e.target.closest('button'))pic.close()});
 $('todo').addEventListener('change',e=>put('marks','todo-'+e.target.id.slice(2),e.target.checked));
 $('rows').addEventListener('change',e=>put('spent',e.target.id.slice(2),Math.max(0,Number(e.target.value)||0)));
 
