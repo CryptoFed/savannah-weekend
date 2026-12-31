@@ -8,9 +8,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Grenze+Gotisch:wght@400;600&display=swap">
 <style>
-:root{color-scheme:dark;--night:#241126;--deep:#180a1b;--plum:#3a1f3c;--line:#5a3a5b;--moon:#f3e7dc;--soft:#d3bccb;--moss:#b3bfa6;--wine:#5e1230;--rose:#ff7f93}
+:root{color-scheme:dark;--side:max(5vw,18px,env(safe-area-inset-left),env(safe-area-inset-right));--night:#241126;--deep:#180a1b;--plum:#3a1f3c;--line:#5a3a5b;--moon:#f3e7dc;--soft:#d3bccb;--moss:#b3bfa6;--wine:#5e1230;--rose:#ff7f93}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:76px;background:var(--deep)}
+html{scroll-padding:76px 0 84px;background:var(--deep)}
 body{margin:0;background:var(--night);color:var(--moon);font:17px/1.5 "Alegreya Sans","Gill Sans",Optima,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Grenze Gotisch","Old English Text MT",Georgia,serif;font-weight:600;line-height:1.05;margin:0;text-wrap:balance}
 h2{font-size:clamp(34px,6vw,46px);margin-bottom:8px}
@@ -18,8 +18,14 @@ h3{font-size:27px}
 p{margin:0;max-width:62ch}
 a{color:inherit;text-underline-offset:3px}
 button,input{font:inherit;color:inherit}
+a,button,input,label{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+a,button{transition:opacity .15s,transform .15s}
+a:active,button:active{opacity:.55;transition-duration:0s}
+.pic:active,.heart:active{opacity:1;transform:scale(.94)}
+.main,.days{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html:has(#pic[open]){overflow:hidden}
 :focus-visible{outline:3px solid var(--rose);outline-offset:2px}
-.band{padding:clamp(36px,6vw,68px) max(5vw,18px)}
+.band{padding:clamp(36px,6vw,68px) var(--side)}
 .in{max-width:1040px;margin:auto}
 .lead{color:var(--soft);margin-bottom:24px}
 
@@ -28,7 +34,7 @@ header{position:relative;height:clamp(290px,36vw,56vh);overflow:hidden;backgroun
 #art img{object-fit:cover;object-position:50% 42%;opacity:0;transition:opacity .8s}
 #art img.on{opacity:1}
 header::after{content:"";position:absolute;inset:50% 0 0;background:linear-gradient(transparent,#180a1bb8 55%,var(--deep))}
-header .in{position:absolute;z-index:1;inset:auto 0 0;padding:0 max(5vw,18px) 18px;text-align:center}
+header .in{position:absolute;z-index:1;inset:auto 0 0;padding:0 var(--side) 18px;text-align:center}
 h1{font-size:clamp(64px,10vw,116px);font-weight:400;line-height:.85;text-shadow:0 2px 18px var(--deep)}
 header p{margin:12px auto 0;font-size:18px;font-weight:500;text-shadow:0 1px 8px var(--deep)}
 .trip header{height:clamp(184px,24vw,38vh)}
@@ -36,7 +42,7 @@ header p{margin:12px auto 0;font-size:18px;font-weight:500;text-shadow:0 1px 8px
 .trip header .in{padding-bottom:10px}
 .trip header p{margin-top:6px}
 
-.next{background:var(--moss);color:#22101f;padding:14px max(5vw,18px)}
+.next{background:var(--moss);color:#22101f;padding:14px var(--side)}
 .next .in{display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px}
 .next p{flex:1 1 230px;font-weight:700}
 .next b{display:block;font:600 30px/1.05 "Grenze Gotisch",Georgia,serif}
@@ -50,13 +56,13 @@ header p{margin:12px auto 0;font-size:18px;font-weight:500;text-shadow:0 1px 8px
 .main b,.days b{display:block;font:600 22px/1.05 "Grenze Gotisch",Georgia,serif;color:var(--moon)}
 .main [aria-current]{background:var(--moon);color:#3d2a39}
 .main [aria-current] b{color:#22101f}
-[data-view]{min-height:calc(100vh - 120px)}
+[data-view]{min-height:calc(100dvh - 120px)}
 [data-view][hidden],header[hidden],.next[hidden]{display:none}
-footer{background:var(--deep);color:var(--soft);font-size:15px;padding:16px max(5vw,18px) 90px}
-@media(min-width:760px){.main{position:sticky;inset:0 0 auto;border:0;padding:6px max(5vw,18px)}.days{top:66px!important}html{scroll-padding-top:146px!important}footer{padding-bottom:20px}}
-@media(prefers-reduced-motion:reduce){#art img{transition:none}}
+footer{background:var(--deep);color:var(--soft);font-size:15px;padding:16px var(--side) 90px}
+@media(min-width:760px){.main{position:sticky;inset:0 0 auto;border:0;padding:6px var(--side)}.days{top:66px!important}html{scroll-padding:146px 0 20px!important}footer{padding-bottom:20px}}
+@media(prefers-reduced-motion:reduce){*,::backdrop{transition:none!important}.pic:active,.heart:active{transform:none;opacity:.55}}
 
-.days{position:sticky;top:0;z-index:5;background:var(--deep);padding:8px max(5vw,18px)}
+.days{position:sticky;top:0;z-index:5;background:var(--deep);padding:8px var(--side)}
 .days div{max-width:1040px;margin:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 .days button{border:0;background:none;cursor:pointer}
 .days [aria-selected=true]{background:var(--wine);color:var(--moon)}
@@ -67,22 +73,25 @@ footer{background:var(--deep);color:var(--soft);font-size:15px;padding:16px max(
 .stops p{color:var(--soft);margin-top:4px}
 .links{display:flex;flex-wrap:wrap;gap:0 20px}
 .stops li p a,.todo p a,.areas p a,.cols p a{font-weight:700;white-space:nowrap}
-.links a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--rose)}
+.links a{min-width:44px;display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--rose)}
 .pic{float:right;clear:right;width:118px;margin:4px 0 10px 18px;padding:0;border:0;background:none;cursor:pointer;color:var(--soft);font-size:15px;line-height:1.2}
 .pic img{display:block;width:100%;height:auto;border-radius:59px 59px 3px 3px;border:2px solid var(--moss);margin-bottom:6px}
 .pic+.pic{margin-top:4px!important}
 .stops>li>div{display:flow-root}
-#pic{width:min(94vw,760px);max-height:92dvh;padding:0;border:0;border-radius:4px;background:var(--deep);color:var(--moon);overflow:auto}
-#pic::backdrop{background:#0d040fdd}
-#pic img{display:block;width:100%;height:auto;max-height:64dvh;object-fit:contain}
+#pic{width:min(94vw,760px);max-height:92dvh;padding:0;border:0;border-radius:4px;background:var(--deep);color:var(--moon);overflow:auto;overscroll-behavior:contain;transition:opacity .2s,transform .2s ease-out}
+#pic::backdrop{background:#0d040fdd;transition:opacity .2s}
+@starting-style{#pic[open]{opacity:0;transform:scale(.96)}#pic[open]::backdrop{opacity:0}}
+#pic img{display:block;width:100%;height:auto;max-height:min(64dvh,92dvh - 170px);object-fit:contain}
 #pic p{padding:14px 18px 0;font-size:18px}
 #pic small{display:block;padding:6px 18px 0;font-size:15px;color:var(--soft)}
 #pic button{min-height:48px;padding:0 18px;margin:6px 0 8px;border:0;background:none;color:var(--rose);font-weight:700;cursor:pointer}
+#pic button:focus-visible{outline-offset:-4px}
 .eat{clear:both;list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}
 .eat li{display:grid;grid-template-columns:48px minmax(0,1fr) auto;align-items:center;background:var(--plum);border-radius:4px;padding:6px 14px 6px 4px}
 .eat span{color:var(--soft);display:block;line-height:1.3}
-.eat a{min-height:44px;display:flex;align-items:center;font-weight:700;color:var(--rose);padding-left:12px}
-.eat span a{display:inline;padding:0}
+.eat a{min-height:44px;display:flex;align-items:center;font-weight:700;color:var(--rose);padding:0 14px 0 12px;margin-right:-14px}
+.eat span a{display:inline;padding:0;margin:0}
+main p:not(.cta) a,main .eat span a{padding:13px 0;position:relative;z-index:1}
 .heart{width:48px;height:48px;border:0;background:none;cursor:pointer;display:grid;place-items:center}
 .heart svg{width:25px;fill:none;stroke:var(--soft);stroke-width:2}
 .heart[aria-pressed=true] svg{fill:var(--rose);stroke:var(--rose)}
@@ -90,7 +99,8 @@ footer{background:var(--deep);color:var(--soft);font-size:15px;padding:16px max(
 .book{background:var(--deep)}
 .todo{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:0 44px}
 .todo li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;padding:14px 0;border-top:1px solid var(--line)}
-.todo input{appearance:none;width:30px;height:30px;margin:7px;border:2px solid var(--moss);border-radius:3px;cursor:pointer;display:grid;place-items:center}
+.todo input::before{content:"";position:absolute;inset:-9px}
+.todo input{position:relative;appearance:none;width:30px;height:30px;margin:7px;border:2px solid var(--moss);border-radius:3px;cursor:pointer;display:grid;place-items:center}
 .todo input:checked{background:var(--moss)}
 .todo input:checked::after{content:"";width:8px;height:15px;border:solid var(--deep);border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg)}
 .todo label{font-weight:700;font-size:18px;cursor:pointer}
@@ -101,11 +111,11 @@ footer{background:var(--deep);color:var(--soft);font-size:15px;padding:16px max(
 .shops .lead{color:#3d2a39}
 .areas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:30px 40px}
 .areas ul{list-style:none;margin:8px 0 0;padding:0}
-.areas li{padding:12px 0;border-top:1px solid #22101f55}
-.areas a{font-weight:700;font-size:18px;display:inline-flex;align-items:center;min-height:32px}
+.areas li{padding:6px 0 12px;border-top:1px solid #22101f55}
+.areas a{font-weight:700;font-size:18px;display:inline-flex;align-items:center;min-height:44px}
 .shops :focus-visible{outline-color:var(--wine)}
 
-.money{background:var(--wine)}
+.money{background:var(--wine);font-variant-numeric:lining-nums tabular-nums}
 .money .lead{color:#f0cfd8}
 .total{display:flex;flex-wrap:wrap;gap:6px 44px;margin-bottom:22px}
 .total b{display:block;font:600 52px/1 "Grenze Gotisch",Georgia,serif}
@@ -256,7 +266,8 @@ const areas=[
  ['Downtown',[['House of Strut','20 W State St. Vintage clothes. Sun noon to 5, Mon 11 to 6','House of Strut 20 W State St'],['Avalon Exchange','20 E Broughton St. Vintage, buy, sell and trade. Fri and Sat 11 to 8, Sun noon to 6, Mon 11 to 7','Avalon Exchange 20 E Broughton St'],['The Paris Market','36 W Broughton St. Home decor, gifts and a cafe. Sun 11 to 5, Mon 10 to 6','The Paris Market 36 W Broughton St'],['The Olfactory Co.','15 W York St. Scents. Sun 11 to 5, Mon to Sat 10 to 7','The Olfactory Co 15 W York St'],['XIII West York','13 W York St, next door. Clothing. Same hours','XIII West York 13 W York St'],['conjüre','35 Montgomery St. Macabre and metaphysical. Daily noon to 7, call first','conjure 35 Montgomery St'],['E. Shaver, Bookseller','326 Bull St. Books. Mon to Sat 10:30 to 6, Sun noon to 5','E. Shaver Bookseller 326 Bull St'],['Ordinary Magic','509 Barnard St. Crystals. Sat 11 to 6','Ordinary Magic 509 Barnard St']]],
  ['Starland',[['Graveface Records & Curiosities','5 W 40th St. Records and oddities. Listed open until 8 on Fridays','Graveface Records 5 W 40th St'],['Starland Strange','Oddities. Fri and Sat noon to 8, Sun noon to 7','Starland Strange']]],
  ['Oglethorpe Mall',[['Never Not Goth','7804 Abercorn. Fri and Sat 11 to 8, Sun noon to 6','Never Not Goth 7804 Abercorn St']]]];
-const money=[['ghost','Ghost tour','Trolley, two tickets, paid',86.8],['museum','Graveface Museum','Two tickets, paid',59.98],['mock','Drinks','Friday before the show, and Alley Cat',60],['park','Parking','Robinson Garage, high estimate',48],['improv','Improv','Front Porch',45],['worm','Wormsloe','',26],['cath','Cathedral','Suggested donation',6],['extra','Gest Carts','Three $5 rides, plus whatever we tip',15]];
+const cents=n=>n%1?n.toFixed(2):n;
+const money=[['ghost','Ghost tour','Trolley, two tickets, paid',86.8],['museum','Graveface Museum','Two tickets, paid',59.98],['mock','Drinks','Friday before the show, and Alley Cat',60],['park','Parking','Robinson Garage, high estimate',48],['improv','Improv','Two tickets, paid',45],['worm','Wormsloe','',26],['cath','Cathedral','Suggested donation',6],['extra','Gest Carts','Three $5 rides, plus whatever we tip',15]];
 
 // saved state, shared through the page's database when it is available
 const S={marks:{},spent:{}},busy={};let db=null,wait={};
@@ -290,7 +301,7 @@ addEventListener('load',()=>setTimeout(()=>days.forEach(d=>{if(!$('a-'+d.id)){co
 function view(v){
   document.querySelectorAll('[data-view]').forEach(e=>e.hidden=e.dataset.view!==v);
   document.querySelectorAll('[data-go]').forEach(a=>a.dataset.go===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-  header.hidden=v!=='days';next();
+  header.hidden=v!=='days';if(v==='to-do'){list();paint()}next();
 }
 const views=['to-do','shops','costs','info'];
 function route(h){if(views.includes(h))view(h);else if(days.some(d=>d.id===h)){show(h);view('days')}else return false;scrollTo(0,0);return true}
@@ -312,21 +323,22 @@ function paint(){
   document.querySelectorAll('[data-heart]').forEach(b=>b.setAttribute('aria-pressed',!!S.marks['heart-'+b.dataset.heart]));
   todo.forEach(t=>$('c-'+t[0]).checked=!!S.marks['todo-'+t[0]]);
   let sum=0,rest=0;
-  money.forEach(m=>{const v=Number(S.spent[m[0]])||0,i=$('m-'+m[0]);sum+=v;rest+=Math.max(0,m[3]-v);if(i!==document.activeElement)i.value=v||''});
+  money.forEach(m=>{const v=Number(S.spent[m[0]])||0,i=$('m-'+m[0]);sum+=v;rest+=Math.max(0,m[3]-v);if(i!==document.activeElement)i.value=v?cents(v):''});
   const f=n=>(n<0?'-$':'$')+Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
   const open=todo.filter(t=>!S.marks['todo-'+t[0]]).length;$('n-todo').textContent=open?open+' left':'All done';$('n-costs').textContent=f(Math.round(rest))+' to go';
   $('spent').textContent=f(sum);$('left').textContent=f(rest);
 }
 
-$('todo').innerHTML=todo.map(t=>`<li><input type="checkbox" id="c-${t[0]}"><div><label for="c-${t[0]}">${t[1]}</label><p>${tel(t[2])}</p></div></li>`).join('');
+const list=()=>$('todo').innerHTML=[...todo].sort((a,b)=>!!S.marks['todo-'+a[0]]-!!S.marks['todo-'+b[0]]).map(t=>`<li><input type="checkbox" id="c-${t[0]}"><div><label for="c-${t[0]}">${t[1]}</label><p>${tel(t[2])}</p></div></li>`).join('');
+list();
 $('areas').innerHTML=areas.map(a=>`<div><h3>${a[0]}</h3><ul>${a[1].map(s=>`<li>${link(map(s[2]),s[0])}<p>${s[1]}</p></li>`).join('')}</ul></div>`).join('');
 $('n-shops').textContent=areas.reduce((n,a)=>n+a[1].length,0)+' spots';
-$('rows').innerHTML=money.map(m=>`<div class="row"><div>${m[1]}${m[2]?`<small>${m[2]}</small>`:''}</div><b>$${m[3]}</b><label>$<input id="m-${m[0]}" type="number" inputmode="decimal" min="0" step="any" aria-label="Spent on ${m[1]}"></label></div>`).join('');
+$('rows').innerHTML=money.map(m=>`<div class="row"><div>${m[1]}${m[2]?`<small>${m[2]}</small>`:''}</div><b>$${cents(m[3])}</b><label>$<input id="m-${m[0]}" type="number" inputmode="decimal" min="0" step="any" aria-label="Spent on ${m[1]}"></label></div>`).join('');
 
 const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
 const until=Math.round((new Date(2027,0,8)-today)/864e5);
 $('count').textContent=until>1?until+' days to go.':until===1?'We leave tomorrow.':until>-4?`Day ${1-until} of 4.`:'What a weekend.';
-route(location.hash.slice(1))||route(until<=0&&until>-4?days[-until].id:'fri');
+const first=until<=0&&until>-4?days[-until].id:'fri';show(first);route(location.hash.slice(1))||route(first);
 setInterval(next,30000);document.addEventListener('visibilitychange',next);
 
 document.querySelector('.main').addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(a){e.preventDefault();const h=a.dataset.go==='days'?day:a.dataset.go;route(h);keep(h)}});
@@ -337,6 +349,7 @@ addEventListener('hashchange',()=>route(location.hash.slice(1)));
 $('day').addEventListener('click',e=>{const b=e.target.closest('[data-heart]');if(b){const k='heart-'+b.dataset.heart;put('marks',k,!S.marks[k])}});
 // the full photo, with who took it
 const pic=$('pic');
+document.addEventListener('touchstart',()=>{},{passive:true}); // iPhones only show pressed states with this
 $('day').addEventListener('click',e=>{const b=e.target.closest('[data-pic]');if(!b)return;
   const k=b.dataset.pic,[,t,w,h,y,by,lic,lu,pg]=pics[k];
   $('pic-in').innerHTML=`<img src="img/p-${k}.webp" width="${w}" height="${h}" alt="${t}"><p>${t}</p>${by?`<small>Photo from ${y} by ${link(pg,by)}, ${link(lu,lic)}, resized. It may look a little different now.</small>`:''}`;
