@@ -63,18 +63,37 @@ header p{margin:12px auto 0;font-size:18px;font-weight:500;text-shadow:0 1px 8px
 .main>div{max-width:1040px;margin:auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
 .main a,.days button{min-height:54px;border-radius:4px;color:var(--soft);line-height:1.1;font-size:14px;text-align:center;text-decoration:none;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .main b,.days b{display:block;font:600 22px/1.05 "Grenze Gotisch",Georgia,serif;color:var(--moon)}
-.main [aria-current]{background:var(--moon);color:#3d2a39}
+.main [aria-current]{color:#3d2a39}
 .main [aria-current] b{color:#22101f}
 [data-view]{min-height:calc(100dvh - 120px)}
 [data-view][hidden],header[hidden],.next[hidden]{display:none}
 footer{background:var(--deep);color:var(--soft);font-size:15px;padding:16px var(--side) 90px}
 @media(min-width:760px){.main{position:sticky;inset:0 0 auto;border:0;padding:6px var(--side)}.days{top:66px!important}html{scroll-padding:146px 0 20px!important}footer{padding-bottom:20px}}
-@media(prefers-reduced-motion:reduce){*,::backdrop{transition:none!important}.pic:active,.heart:active{transform:none;opacity:.55}}
+@media(prefers-reduced-motion:reduce){*,::before,::after,::backdrop{transition:none!important;animation:none!important}#flies{display:none}.pic:active,.heart:active{transform:none;opacity:.55}}
+
+/* motion: a marker that slides between tabs, and fireflies under the oaks */
+.main>div,#tabs{position:relative}
+.main>div::before,#tabs::before{content:"";position:absolute;inset:0 auto 0 0;border-radius:4px;transform:translateX(calc(var(--i,0)*(100% + var(--gap))));transition:transform .32s cubic-bezier(.3,1.25,.5,1)}
+.main>div::before{--gap:4px;width:calc((100% - 16px)/5);background:var(--moon)}
+#tabs::before{--gap:6px;width:calc((100% - 18px)/4);background:var(--wine)}
+.main a,.days button{position:relative}
+.main a,.main b{transition:color .2s,opacity .15s}
+#day{touch-action:pan-y pinch-zoom}
+#flies{position:absolute;inset:0;z-index:1;pointer-events:none}
+#flies i,.spark{position:absolute;width:4px;height:4px;border-radius:50%;background:#fff0bd;box-shadow:0 0 9px 3px #ffd67a99}
+#flies i{left:var(--x);top:var(--y);opacity:0;animation:wander var(--d) ease-in-out var(--w) infinite alternate,blink calc(var(--d)*.45) ease-in-out var(--w) infinite}
+@keyframes wander{33%{transform:translate(26px,-22px)}66%{transform:translate(-14px,-38px)}to{transform:translate(34px,-60px)}}
+@keyframes blink{0%,100%{opacity:0}45%,60%{opacity:.95}}
+.spark{position:fixed;z-index:99;pointer-events:none}
+.shops .spark{background:var(--wine)}
+@supports(animation-timeline:scroll()){#art{animation:sink linear both;animation-timeline:scroll();animation-range:0 420px}@keyframes sink{to{transform:translateY(80px) scale(1.08)}}}
+.just::after{animation:tick .28s cubic-bezier(.3,1.6,.5,1)}
+@keyframes tick{from{transform:translateY(-2px) rotate(45deg) scale(0)}}
 
 .days{position:sticky;top:0;z-index:5;background:var(--deep);padding:8px var(--side)}
 .days div{max-width:1040px;margin:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 .days button{border:0;background:none;cursor:pointer}
-.days [aria-selected=true]{background:var(--wine);color:var(--moon)}
+.days [aria-selected=true]{color:var(--moon)}
 
 .stops{list-style:none;margin:0;padding:0}
 .stops>li{display:grid;grid-template-columns:104px minmax(0,1fr);gap:4px 22px;padding:20px 0;border-top:1px solid var(--line)}
@@ -87,9 +106,9 @@ footer{background:var(--deep);color:var(--soft);font-size:15px;padding:16px var(
 .pic img{display:block;width:100%;height:auto;border-radius:59px 59px 3px 3px;border:2px solid var(--moss);margin-bottom:6px}
 .pic+.pic{margin-top:4px!important}
 .stops>li>div{display:flow-root}
-#pic{width:min(94vw,760px);max-height:92dvh;padding:0;border:0;border-radius:4px;background:var(--deep);color:var(--moon);overflow:auto;overscroll-behavior:contain;transition:opacity .2s,transform .2s ease-out}
+#pic{width:min(94vw,760px);max-height:92dvh;padding:0;border:0;border-radius:4px;background:var(--deep);color:var(--moon);overflow:auto;overscroll-behavior:contain;}
 #pic::backdrop{background:#0d040fdd;transition:opacity .2s}
-@starting-style{#pic[open]{opacity:0;transform:scale(.96)}#pic[open]::backdrop{opacity:0}}
+@starting-style{#pic[open]::backdrop{opacity:0}}
 #pic img{display:block;width:100%;height:auto;max-height:min(64dvh,92dvh - 170px);object-fit:contain}
 #pic p{padding:14px 18px 0;font-size:18px}
 #pic small{display:block;padding:6px 18px 0;font-size:15px;color:var(--soft)}
@@ -114,7 +133,8 @@ main p:not(.cta) a,main .eat span a{padding:13px 0;position:relative;z-index:1}
 .todo input:checked::after{content:"";width:8px;height:15px;border:solid var(--deep);border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg)}
 .todo label{font-weight:700;font-size:18px;cursor:pointer}
 .todo p{color:var(--soft)}
-.todo li:has(:checked) label{text-decoration:line-through;color:var(--soft)}
+.todo label{background:linear-gradient(var(--soft),var(--soft)) no-repeat 0 58%/0 2px;transition:background-size .3s ease-out,color .3s}
+.todo li:has(:checked) label{background-size:100% 2px;color:var(--soft)}
 
 .shops{background:var(--moss);color:#22101f}
 .shops .lead{color:#3d2a39}
@@ -159,6 +179,7 @@ footer{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
 </div></nav>
 <header>
 <div id="art" role="img" aria-label="An avenue of oaks hung with Spanish moss"></div>
+<div id="flies" aria-hidden="true"></div>
 <div class="in"><h1>Savannah</h1><p>January 8 to 11, 2027. <span id="count"></span></p></div>
 </header>
 <section class="next" id="next" aria-label="Next stop" hidden></section>
@@ -280,6 +301,18 @@ const areas=[
 const cents=n=>n%1?n.toFixed(2):n;
 const money=[['ghost','Ghost tour','Trolley, two tickets, paid',86.8],['museum','Graveface Museum','Two tickets, paid',59.98],['mock','Drinks','Friday before the show, and Alley Cat',60],['park','Parking','Robinson Garage, high estimate',48],['improv','Improv','Two tickets, paid',45],['worm','Wormsloe','',26],['cath','Cathedral','Suggested donation',6],['extra','Gest Carts','Three $5 rides, plus whatever we tip',15]];
 
+// motion: everything here stands still when the phone asks for less motion
+const calm=matchMedia('(prefers-reduced-motion:reduce)'),out='cubic-bezier(.2,.8,.2,1)';
+const move=(el,frames,o)=>calm.matches?null:el.animate(frames,{duration:260,easing:out,fill:'backwards',...o});
+const slideIn=(els,dir,by=44)=>[...els].slice(0,7).forEach((e,i)=>move(e,[{transform:`translateX(${dir*by}px)`,opacity:0},{transform:'none',opacity:1}],{duration:320,delay:i*35}));
+function sparks(x,y,n){if(calm.matches)return;for(let i=0;i<n;i++){
+  const e=document.createElement('i'),a=Math.random()*6.28,far=26+Math.random()*46;e.className='spark';e.style.left=x-2+'px';e.style.top=y-2+'px';document.body.append(e);
+  move(e,[{transform:'scale(.4)',opacity:1},{transform:`translate(${Math.cos(a)*far}px,${Math.sin(a)*far-18}px) scale(1.2)`,opacity:1,offset:.55},{transform:`translate(${Math.cos(a)*far*1.2}px,${Math.sin(a)*far-52}px) scale(.3)`,opacity:0}],{duration:700+Math.random()*500,easing:'ease-out'}).onfinish=()=>e.remove()}}
+const sparkAt=(el,n)=>{const b=el.getBoundingClientRect();sparks(b.x+b.width/2,b.y+b.height/2,n)};
+// dollar totals roll to their new value
+function roll(el,to,f){const from=el.at??to;el.at=to;cancelAnimationFrame(el.raf);if(calm.matches||from===to)return el.textContent=f(to);
+  const t0=performance.now(),step=t=>{const k=Math.min(1,Math.max(0,(t-t0)/500)),v=from+(to-from)*(1-(1-k)**3);el.textContent=f(k<1?Math.round(v):to);if(k<1)el.raf=requestAnimationFrame(step)};step(t0)}
+
 // saved state, shared through the page's database when it is available
 const S={"marks":{"todo-improv":true,"todo-bona":true,"todo-ghost":true,"todo-museum":true,"todo-garage":true},"spent":{"ghost":86.8,"improv":45,"museum":59.98}};
 const KEY='savannah-2027';
@@ -287,15 +320,16 @@ const local=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 const say=t=>$('save').textContent=t;
 function put(col,id,v){S[col][id]=v;local();paint()}
 
-function show(id,move){
-  const d=days.find(x=>x.id===id)||days[0];
+function show(id,go){
+  const d=days.find(x=>x.id===id)||days[0],to=days.indexOf(d),dir=Math.sign(to-days.findIndex(x=>x.id===day));
+  $('tabs').style.setProperty('--i',to);
   $('tabs').innerHTML=days.map(x=>`<button role="tab" id="t-${x.id}" aria-controls="day" aria-selected="${x===d}" tabindex="${x===d?0:-1}" data-day="${x.id}"><b>${x.d}</b>Jan ${x.n}</button>`).join('');
   $('day').setAttribute('aria-labelledby','t-'+d.id);
   $('day').innerHTML=`<h2>${d.t}</h2><p class="lead">${d.s}</p><ol class="stops">`+d.stops.map((s,i)=>`<li id="s-${i}"><time>${s.t}</time><div>${[].concat(s.pic||[]).map(k=>`<button class="pic" data-pic="${k}" aria-label="See a bigger photo: ${pics[k][1]}"><img src="img/s-${k}.webp" width="320" height="400" alt=""><span>${pics[k][0]}</span></button>`).join('')}<h3>${s.h}</h3>${s.p?`<p>${tel(s.p)}</p>`:''}${s.l?`<div class="links">${s.l.map(a=>link(...a)).join('')}</div>`:''}${s.eat?`<ul class="eat">${s.eat.map(e=>`<li><button class="heart" data-heart="${e[0]}" aria-label="Favorite ${e[1]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5 15.5 2.5 12 2.5 8.4A4.9 4.9 0 0 1 12 6.600A4.900 4.900 0 0 1 21.500 8.400C21.500 12 19 15.500 12 20.500Z"/></svg></button><div><b>${e[1]}</b><span>${tel(e[2])}</span></div>${link(map(e[3]),'Map')}</li>`).join('')}</ul>`:''}</div></li>`).join('')+'</ol>';
   day=d.id;light(d.id);$('art').setAttribute('aria-label','An avenue of oaks hung with Spanish moss, '+sky[d.id]);
   $('n-days').textContent=`${d.d}, Jan ${d.n}`;document.querySelector('[data-go=days]').href='#'+d.id;
   paint();
-  if(move){$('t-'+d.id).focus({preventScroll:true});const y=$('daywrap').offsetTop-(innerWidth<760?0:66);if(scrollY>y)scrollTo(0,y)}
+  if(go){if(dir)slideIn($('day').querySelectorAll('h2,.lead,.stops>li'),dir);$('t-'+d.id).focus({preventScroll:true});const y=$('daywrap').offsetTop-(innerWidth<760?0:66);if(scrollY>y)scrollTo(0,y)}
 }
 function light(id){
   let im=$('a-'+id);if(!im){im=new Image();im.id='a-'+id;im.alt='';im.src='img/'+id+'.webp';$('art').append(im)}
@@ -303,10 +337,13 @@ function light(id){
 }
 addEventListener('load',()=>setTimeout(()=>days.forEach(d=>{if(!$('a-'+d.id)){const im=new Image();im.id='a-'+d.id;im.alt='';im.src='img/'+d.id+'.webp';$('art').append(im)}}),1200));
 // one view at a time: the days, or one of the other sections
+const order=['days','to-do','shops','costs','info'];let seen;
 function view(v){
+  const at=order.indexOf(v),was=seen;seen=at;document.querySelector('.main>div').style.setProperty('--i',at);
   document.querySelectorAll('[data-view]').forEach(e=>e.hidden=e.dataset.view!==v);
   document.querySelectorAll('[data-go]').forEach(a=>a.dataset.go===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-  header.hidden=v!=='days';if(v==='to-do'){list();paint()}next();
+  header.hidden=v!=='days';if(v==='to-do'){list();paint()}if(v==='costs'){$('spent').at=0;paint()}next();
+  if(was!==undefined&&was!==at)slideIn([v==='days'?$('day'):document.querySelector(`[data-view=${v}] .in`)],Math.sign(at-was),30);
 }
 const views=['to-do','shops','costs','info'];
 function route(h){if(views.includes(h))view(h);else if(days.some(d=>d.id===h)){show(h);view('days')}else return false;scrollTo(0,0);return true}
@@ -331,7 +368,7 @@ function paint(){
   money.forEach(m=>{const v=Number(S.spent[m[0]])||0,i=$('m-'+m[0]);sum+=v;rest+=Math.max(0,m[3]-v);if(i!==document.activeElement)i.value=v?cents(v):''});
   const f=n=>(n<0?'-$':'$')+Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
   const open=todo.filter(t=>!S.marks['todo-'+t[0]]).length;$('n-todo').textContent=open?open+' left':'All done';$('n-costs').textContent=f(Math.round(rest))+' to go';
-  $('spent').textContent=f(sum);$('left').textContent=f(rest);
+  roll($('spent'),sum,f);roll($('left'),rest,f);
 }
 
 const list=()=>$('todo').innerHTML=[...todo].sort((a,b)=>!!S.marks['todo-'+a[0]]-!!S.marks['todo-'+b[0]]).map(t=>`<li><input type="checkbox" id="c-${t[0]}"><div><label for="c-${t[0]}">${t[1]}</label><p>${tel(t[2])}</p></div></li>`).join('');
@@ -351,16 +388,36 @@ $('next').addEventListener('click',e=>{const b=e.target.closest('[data-stop]');i
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-day]');if(b){show(b.dataset.day,true);keep(b.dataset.day)}});
 $('tabs').addEventListener('keydown',e=>{const s={ArrowRight:1,ArrowLeft:-1}[e.key];if(!s)return;const i=days.findIndex(d=>'t-'+d.id===document.activeElement.id);if(i>=0){e.preventDefault();show(days[(i+s+4)%4].id,true)}});
 addEventListener('hashchange',()=>route(location.hash.slice(1)));
-$('day').addEventListener('click',e=>{const b=e.target.closest('[data-heart]');if(b){const k='heart-'+b.dataset.heart;put('marks',k,!S.marks[k])}});
+$('day').addEventListener('click',e=>{const b=e.target.closest('[data-heart]');if(b){const k='heart-'+b.dataset.heart;put('marks',k,!S.marks[k]);move(b.firstElementChild,[{transform:'scale(.6)'},{transform:'scale(1.35)',offset:.5},{transform:'none'}],{duration:360});if(S.marks[k])sparkAt(b,9)}});
 // the full photo, with who took it
 const pic=$('pic');
 document.addEventListener('touchstart',()=>{},{passive:true}); // iPhones only show pressed states with this
 $('day').addEventListener('click',e=>{const b=e.target.closest('[data-pic]');if(!b)return;
   const k=b.dataset.pic,[,t,w,h,y,by,lic,lu,pg]=pics[k];
   $('pic-in').innerHTML=`<img src="img/p-${k}.webp" width="${w}" height="${h}" alt="${t}"><p>${t}</p>${by?`<small>Photo from ${y} by ${link(pg,by)}, ${link(lu,lic)}, resized. It may look a little different now.</small>`:''}`;
-  pic.showModal()});
-pic.addEventListener('click',e=>{if(e.target===pic||e.target.closest('button'))pic.close()});
-$('todo').addEventListener('change',e=>put('marks','todo-'+e.target.id.slice(2),e.target.checked));
+  pic.showModal();arch=b;move(pic,[{transform:toArch(),opacity:.3},{transform:'none',opacity:1}],{duration:300})});
+let arch;const toArch=()=>{const a=arch.firstElementChild.getBoundingClientRect(),p=pic.getBoundingClientRect();return`translate(${a.x+a.width/2-p.x-p.width/2}px,${a.y+a.height/2-p.y-p.height/2}px) scale(${a.width/p.width})`};
+pic.addEventListener('click',e=>{if(e.target!==pic&&!e.target.closest('button'))return;
+  const a=move(pic,[{transform:'none',opacity:1},{transform:toArch(),opacity:0}],{duration:190,easing:'ease-in',fill:'both'});if(a)a.onfinish=()=>{pic.close();a.cancel()};else pic.close()});
+
+// swipe sideways to change day; the tabs do the same thing
+const page=$('day');let sw,swiped=-1e3;
+page.addEventListener('touchstart',e=>{const t=e.touches[0];sw=e.touches.length>1||t.clientX<28||t.clientX>innerWidth-28?null:{x:t.clientX,y:t.clientY,t:e.timeStamp,d:0}},{passive:true});
+page.addEventListener('touchmove',e=>{if(!sw)return;const t=e.touches[0],dx=t.clientX-sw.x,dy=t.clientY-sw.y;
+  if(!sw.on){if(Math.abs(dy)>10&&Math.abs(dy)>Math.abs(dx))return sw=null;if(Math.abs(dx)<12)return;sw.on=true}
+  sw.to=days[days.findIndex(d=>d.id===day)+(dx<0?1:-1)];sw.d=sw.to?dx:dx*.22;page.style.transform=`translateX(${sw.d}px)`},{passive:true});
+const drop=e=>{const s=sw;sw=null;if(!s?.on)return;swiped=e.timeStamp;page.style.transform='';
+  const from={transform:`translateX(${s.d}px)`,opacity:1},was=day,far=Math.abs(s.d),dir=s.d<0?-1:1;
+  if(e.type==='touchend'&&s.to&&(far>innerWidth*.28||far>36&&far/(e.timeStamp-s.t)>.45)){
+    const go=()=>{if(day===was){show(s.to.id,true);keep(s.to.id)}},a=move(page,[from,{transform:`translateX(${dir*innerWidth*.7}px)`,opacity:0}],{duration:130,easing:'ease-in'});a?a.onfinish=go:go();
+  }else move(page,[from,{transform:'none',opacity:1}])};
+page.addEventListener('touchend',drop);page.addEventListener('touchcancel',drop);
+page.addEventListener('click',e=>{if(e.timeStamp-swiped<350){e.preventDefault();e.stopPropagation()}},true);
+
+// fireflies in the picture, and more wherever it's tapped
+$('flies').innerHTML=Array.from({length:12},(_,i)=>`<i style="--x:${(i*8.1+Math.random()*7).toFixed(1)}%;--y:${(34+Math.random()*48).toFixed(1)}%;--d:${(7+Math.random()*6).toFixed(1)}s;--w:-${(Math.random()*9).toFixed(1)}s"></i>`).join('');
+header.addEventListener('click',e=>sparks(e.clientX,e.clientY,14));
+$('todo').addEventListener('change',e=>{const c=e.target;put('marks','todo-'+c.id.slice(2),c.checked);c.classList.toggle('just',c.checked);if(c.checked){sparkAt(c,9);if(todo.every(t=>S.marks['todo-'+t[0]]))document.querySelectorAll('#todo input').forEach((x,i)=>setTimeout(sparkAt,i*90,x,8))}});
 $('rows').addEventListener('change',e=>put('spent',e.target.id.slice(2),Math.max(0,Number(e.target.value)||0)));
 
 const offline=()=>{try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');for(const c of ['marks','spent'])S[c]={...S[c],...o[c]}}catch{}say('Ticks, hearts and spending are saved on this phone.');paint()};
