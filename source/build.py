@@ -48,7 +48,7 @@ for n in (180, 192, 512): icon.resize((n, n), Image.LANCZOS).save(app / f'icon-{
     'name': 'Our Savannah weekend', 'short_name': 'Savannah', 'start_url': './', 'scope': './', 'display': 'standalone',
     'background_color': '#180a1b', 'theme_color': '#180a1b',
     'icons': [{'src': f'icon-{n}.png', 'sizes': f'{n}x{n}', 'type': 'image/png'} for n in (192, 512)]}))
-files = sorted(str(p.relative_to(app)) for g in ('index.html', 'manifest.webmanifest', 'icon-*.png', 'fonts/*', 'img/*') for p in app.glob(g))
+files = sorted(str(p.relative_to(app)) for g in ('index.html', 'manifest.webmanifest', 'icon-*.png', 'fonts/*.woff2', 'img/*') for p in app.glob(g))
 ver = hashlib.sha256(b''.join((app / f).read_bytes() for f in files)).hexdigest()[:10]
 (app / 'sw.js').write_text('''const V='savannah-%s',FILES=%s;
 addEventListener('install',e=>{skipWaiting();e.waitUntil(caches.open(V).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))))});
