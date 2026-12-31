@@ -39,6 +39,25 @@ swap('S[c]={...o[c],...S[c]}', 'S[c]={...S[c],...o[c]}')
 swap('Ticks and hearts are saved on this device only right now.', 'Ticks, hearts and spending are saved on this phone.')
 cut('(async()=>{\n  const slow', '\n})();\n', "offline();\nif('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');\n")
 swap('Connecting to saved ticks…', '')
+# our own photos: loaded from a file we keep, saved on the phone, never uploaded
+swap("let mine=[];", "let mine=[];try{mine=JSON.parse(localStorage.getItem('savannah-photos'))||[]}catch{}")
+swap('<div><h3>Food rule</h3>', '<div id="own"><h3>Our own photos</h3><p id="own-say" role="status"></p><p><label class="load">Load photo file<input type="file" id="own-file" accept=".json,application/json"></label></p></div>\n<div><h3>Food rule</h3>')
+swap('</style>', '''.load{position:relative;display:inline-flex;align-items:center;min-height:44px;color:var(--rose);font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.load input{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer}
+.load:focus-within{outline:3px solid var(--rose);outline-offset:2px}
+</style>''')
+swap("offline();\n", '''offline();
+const own=t=>$('own-say').textContent=t||(mine.length?mine.length+' of our own photos are saved on this phone.':'Load our photo file to see the hotel, the Starland shops and more. It stays on this phone and never goes online.');own();
+$('own-file').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;
+  try{
+    const o=JSON.parse(await f.text()),got=Object.keys(o).filter(k=>pics[k]&&!pics[k][4]&&['s','p'].every(x=>String(o[k][x]).startsWith('data:image/webp;base64,')));
+    if(!got.length)throw 0;
+    const c=await caches.open('our-photos');
+    for(const k of got)for(const x of ['s','p'])await c.put('img/'+x+'-'+k+'.webp',await fetch(o[k][x]));
+    mine=[...new Set([...mine,...got])];localStorage.setItem('savannah-photos',JSON.stringify(mine));show(day);own('Done. '+got.length+' photos are saved on this phone.');
+  }catch{own('That file didn\\'t load. Pick the one called savannah-photos.json and try again.')}
+  e.target.value=''});
+''')
 assert 'claude' not in s.lower() and 'googleapis' not in s
 
 (app / 'index.html').write_text(s)
