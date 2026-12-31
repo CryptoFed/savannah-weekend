@@ -317,6 +317,7 @@ function put(col,id,v){S[col][id]=v;local();write(col,id);paint()}
 
 function show(id,go){
   const d=days.find(x=>x.id===id)||days[0],to=days.indexOf(d),dir=Math.sign(to-days.findIndex(x=>x.id===day));
+  const had=$('tabs').contains(document.activeElement);
   $('tabs').style.setProperty('--i',to);
   $('tabs').innerHTML=days.map(x=>`<button role="tab" id="t-${x.id}" aria-controls="day" aria-selected="${x===d}" tabindex="${x===d?0:-1}" data-day="${x.id}"><b>${x.d}</b>Jan ${x.n}</button>`).join('');
   $('day').setAttribute('aria-labelledby','t-'+d.id);
@@ -324,7 +325,7 @@ function show(id,go){
   day=d.id;light(d.id);$('art').setAttribute('aria-label','An avenue of oaks hung with Spanish moss, '+sky[d.id]);
   $('n-days').textContent=`${d.d}, Jan ${d.n}`;document.querySelector('[data-go=days]').href='#'+d.id;
   paint();
-  if(go){if(dir)slideIn($('day').querySelectorAll('h2,.lead,.stops>li'),dir);$('t-'+d.id).focus({preventScroll:true});const y=$('daywrap').offsetTop-(innerWidth<760?0:66);if(scrollY>y)scrollTo(0,y)}
+  if(go){if(dir)slideIn($('day').querySelectorAll('h2,.lead,.stops>li'),dir);if(had)$('t-'+d.id).focus({preventScroll:true});const y=$('daywrap').offsetTop-(innerWidth<760?0:66);if(scrollY>y)scrollTo(0,y)}
 }
 function light(id){
   let im=$('a-'+id);if(!im){im=new Image();im.id='a-'+id;im.alt='';im.src='img/'+id+'.webp';$('art').append(im)}
