@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Our Savannah weekend</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#180a1b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Savannah">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<style>
+@font-face{font-family:"Alegreya Sans";font-weight:400;font-display:swap;src:url(fonts/as400.woff2) format("woff2")}
+@font-face{font-family:"Alegreya Sans";font-weight:500;font-display:swap;src:url(fonts/as500.woff2) format("woff2")}
+@font-face{font-family:"Alegreya Sans";font-weight:700;font-display:swap;src:url(fonts/as700.woff2) format("woff2")}
+@font-face{font-family:"Grenze Gotisch";font-weight:400 600;font-display:swap;src:url(fonts/gg.woff2) format("woff2")}
+:root{color-scheme:dark;--night:#241126;--deep:#180a1b;--plum:#3a1f3c;--line:#5a3a5b;--moon:#f3e7dc;--soft:#d3bccb;--moss:#b3bfa6;--wine:#5e1230;--rose:#ff7f93}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;background:var(--deep)}
+body{margin:0;background:var(--night);color:var(--moon);font:17px/1.5 "Alegreya Sans","Gill Sans",Optima,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Grenze Gotisch","Old English Text MT",Georgia,serif;font-weight:600;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(34px,6vw,46px);margin-bottom:8px}
+h3{font-size:27px}
+p{margin:0;max-width:62ch}
+a{color:inherit;text-underline-offset:3px}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+.band{padding:clamp(36px,6vw,68px) max(5vw,18px)}
+.in{max-width:1040px;margin:auto}
+.lead{color:var(--soft);margin-bottom:24px}
+
+header{position:relative;height:clamp(290px,36vw,56vh);overflow:hidden;background:var(--deep)}
+#art,#art img{position:absolute;inset:0;width:100%;height:100%}
+#art img{object-fit:cover;object-position:50% 42%;opacity:0;transition:opacity .8s}
+#art img.on{opacity:1}
+header::after{content:"";position:absolute;inset:50% 0 0;background:linear-gradient(transparent,#180a1bb8 55%,var(--deep))}
+header .in{position:absolute;z-index:1;inset:auto 0 0;padding:0 max(5vw,18px) 18px;text-align:center}
+h1{font-size:clamp(64px,10vw,116px);font-weight:400;line-height:.85;text-shadow:0 2px 18px var(--deep)}
+header p{margin:12px auto 0;font-size:18px;font-weight:500;text-shadow:0 1px 8px var(--deep)}
+.trip header{height:clamp(184px,24vw,38vh)}
+.trip h1{font-size:clamp(40px,5.4vw,60px)}
+.trip header .in{padding-bottom:10px}
+.trip header p{margin-top:6px}
+
+.next{background:var(--moss);color:#22101f;padding:14px max(5vw,18px)}
+.next .in{display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px}
+.next p{flex:1 1 230px;font-weight:700}
+.next b{display:block;font:600 30px/1.05 "Grenze Gotisch",Georgia,serif}
+.next div div{display:flex;gap:22px}
+.next a,.next button{min-height:44px;display:inline-flex;align-items:center;font-weight:700;text-decoration:underline;text-underline-offset:3px;background:none;border:0;padding:0;cursor:pointer}
+.next :focus-visible{outline-color:var(--wine)}
+
+.main{position:fixed;z-index:9;inset:auto 0 0;background:var(--deep);border-top:1px solid var(--line);padding:4px 6px}
+.main>div{max-width:1040px;margin:auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.main a,.days button{min-height:54px;border-radius:4px;color:var(--soft);line-height:1.1;font-size:14px;text-align:center;text-decoration:none;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.main b,.days b{display:block;font:600 22px/1.05 "Grenze Gotisch",Georgia,serif;color:var(--moon)}
+.main [aria-current]{background:var(--moon);color:#3d2a39}
+.main [aria-current] b{color:#22101f}
+[data-view]{min-height:calc(100vh - 120px)}
+[data-view][hidden],header[hidden],.next[hidden]{display:none}
+footer{background:var(--deep);color:var(--soft);font-size:15px;padding:16px max(5vw,18px) 90px}
+@media(min-width:760px){.main{position:sticky;inset:0 0 auto;border:0;padding:6px max(5vw,18px)}.days{top:66px!important}html{scroll-padding-top:146px!important}footer{padding-bottom:20px}}
+@media(prefers-reduced-motion:reduce){#art img{transition:none}}
+
+.days{position:sticky;top:0;z-index:5;background:var(--deep);padding:8px max(5vw,18px)}
+.days div{max-width:1040px;margin:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.days button{border:0;background:none;cursor:pointer}
+.days [aria-selected=true]{background:var(--wine);color:var(--moon)}
+
+.stops{list-style:none;margin:0;padding:0}
+.stops>li{display:grid;grid-template-columns:104px minmax(0,1fr);gap:4px 22px;padding:20px 0;border-top:1px solid var(--line)}
+.stops time{font-weight:700;color:var(--moss);padding-top:4px}
+.stops p{color:var(--soft);margin-top:4px}
+.links{display:flex;flex-wrap:wrap;gap:0 20px}
+.stops li p a,.todo p a,.areas p a,.cols p a{font-weight:700;white-space:nowrap}
+.links a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--rose)}
+.eat{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}
+.eat li{display:grid;grid-template-columns:48px minmax(0,1fr) auto;align-items:center;background:var(--plum);border-radius:4px;padding:6px 14px 6px 4px}
+.eat span{color:var(--soft);display:block;line-height:1.3}
+.eat a{min-height:44px;display:flex;align-items:center;font-weight:700;color:var(--rose);padding-left:12px}
+.heart{width:48px;height:48px;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.heart svg{width:25px;fill:none;stroke:var(--soft);stroke-width:2}
+.heart[aria-pressed=true] svg{fill:var(--rose);stroke:var(--rose)}
+
+.book{background:var(--deep)}
+.todo{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:0 44px}
+.todo li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;padding:14px 0;border-top:1px solid var(--line)}
+.todo input{appearance:none;width:30px;height:30px;margin:7px;border:2px solid var(--moss);border-radius:3px;cursor:pointer;display:grid;place-items:center}
+.todo input:checked{background:var(--moss)}
+.todo input:checked::after{content:"";width:8px;height:15px;border:solid var(--deep);border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg)}
+.todo label{font-weight:700;font-size:18px;cursor:pointer}
+.todo p{color:var(--soft)}
+.todo li:has(:checked) label{text-decoration:line-through;color:var(--soft)}
+
+.shops{background:var(--moss);color:#22101f}
+.shops .lead{color:#3d2a39}
+.areas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:30px 40px}
+.areas ul{list-style:none;margin:8px 0 0;padding:0}
+.areas li{padding:12px 0;border-top:1px solid #22101f55}
+.areas a{font-weight:700;font-size:18px;display:inline-flex;align-items:center;min-height:32px}
+.shops :focus-visible{outline-color:var(--wine)}
+
+.money{background:var(--wine)}
+.money .lead{color:#f0cfd8}
+.total{display:flex;flex-wrap:wrap;gap:6px 44px;margin-bottom:22px}
+.total b{display:block;font:600 52px/1 "Grenze Gotisch",Georgia,serif}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 62px 112px;gap:14px;align-items:center;padding:8px 0;border-top:1px solid #ffffff38}
+.row small{display:block;font-size:15px;color:#f0cfd8;line-height:1.3}
+.row>b{text-align:right}
+.row label{display:flex;align-items:center;gap:6px}
+.row input{width:100%;min-height:44px;font-size:17px;padding:0 10px;background:#3d0a1e;border:1px solid #c98a9c;border-radius:3px;text-align:right}
+.head{border:0;font-weight:700;color:#f0cfd8}.head span:not(:first-child){text-align:right}
+
+.know{background:var(--night)}
+.know h2{margin-bottom:26px}
+.know .cta{display:flex;gap:22px}.know .cta a{min-height:44px;display:inline-flex;align-items:center;color:var(--rose)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:34px 44px}
+.cols p,.cols li{color:var(--soft)}
+.cols p+p{margin-top:10px}
+.cols h3{margin-bottom:8px}
+.cols ul{margin:0;padding-left:20px}
+.temp{font:600 52px/1 "Grenze Gotisch",Georgia,serif;color:var(--moon)!important;margin-bottom:8px}
+@media(max-width:560px){.stops>li{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr) 48px 92px;gap:10px}}
+.main{padding-bottom:max(4px,env(safe-area-inset-bottom))}
+footer{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
+</style>
+</head>
+<body>
+<nav class="main" aria-label="Sections"><div>
+<a href="#fri" data-go="days"><b>Days</b><span id="n-days">Fri</span></a>
+<a href="#to-do" data-go="to-do"><b>To do</b><span id="n-todo">7 left</span></a>
+<a href="#shops" data-go="shops"><b>Shops</b><span id="n-shops">11 spots</span></a>
+<a href="#costs" data-go="costs"><b>Costs</b><span id="n-costs">$347 to go</span></a>
+<a href="#info" data-go="info"><b>Info</b><span>Hotel, rain</span></a>
+</div></nav>
+<header>
+<div id="art" role="img" aria-label="An avenue of oaks hung with Spanish moss"></div>
+<div class="in"><h1>Savannah</h1><p>January 8 to 11, 2027. <span id="count"></span></p></div>
+</header>
+<section class="next" id="next" aria-label="Next stop" hidden></section>
+
+<main>
+<div data-view="days" id="daywrap"><nav class="days" aria-label="Days"><div role="tablist" id="tabs"></div></nav>
+<section class="band"><div class="in" id="day" role="tabpanel"></div></section></div>
+
+<section class="band book" data-view="to-do" hidden><div class="in">
+<h2>Before we go</h2><p class="lead">Tick these off as they get done.</p>
+<ul class="todo" id="todo"></ul>
+</div></section>
+
+<section class="band shops" data-view="shops" hidden><div class="in">
+<h2>Witchy, vintage and strange</h2><p class="lead">Grouped by area so we aren't zigzagging. Hours come from online listings, so check them that day.</p>
+<div class="areas" id="areas"></div>
+</div></section>
+
+<section class="band money" data-view="costs" hidden><div class="in">
+<h2>What it costs</h2><p class="lead">Activities, drinks and parking for both of us. Food, gas and shopping aren't counted here.</p>
+<div class="total"><p><b id="spent">$0</b>spent so far</p><p><b id="left">$347</b>still to come, about</p></div>
+<div class="row head"><span>What for</span><span>Plan</span><span>Spent</span></div>
+<div id="rows"></div>
+</div></section>
+
+<section class="band know" data-view="info" hidden><div class="in"><h2>Good to know</h2><div class="cols">
+<div><h3>Weather</h3><p class="temp">62° / 40°</p><p>Typical high and low for that weekend, with about a 27% chance of rain each day. These are averages, not a forecast. Check the real one around January 5.</p></div>
+<div><h3>If it rains Saturday</h3><p>See the Cathedral Saturday morning instead (open 9 to 11:30 AM) and move Wormsloe to Monday at 9 AM, in place of Clary's.</p><p>Our Bonaventure tickets are for Saturday at 1. If the tour is called off, it's free to walk any day from 8 AM to 5 PM.</p></div>
+<div><h3>Pack</h3><ul><li>Warm layers for the ghost tour</li><li>Rain jacket</li><li>Bug spray and water for Bonaventure</li><li>Comfortable walking shoes</li><li>Snacks for the drive</li></ul></div>
+<div><h3>Hotel and shuttle</h3><p>The Bluff, 630 W Bay St. Hilton lists check-in at 3 PM Friday and checkout at 11 AM Monday. Ask about getting in early.</p><p>The shuttle runs 2 to 10 PM. Ask the front desk if we need to call ahead, and whether it reaches Starland.</p></div>
+<div><h3>Gest Carts</h3><p>$5 a ride for up to 5 people, anywhere downtown. Wave one down, or call or text (912) 813-8510.</p><p class="cta"><a href="tel:+19128138510">Call a cart</a><a href="sms:+19128138510">Text a cart</a></p><p>Listed 5:30 PM to 1:30 AM Friday and Saturday, and until 11:30 PM Sunday. <a href="https://gestcarts.com/savannah/" target="_blank" rel="noopener">Gest Carts site</a></p></div>
+<div><h3>Parking</h3><p>Robinson Garage, 132 Montgomery St, is open 24 hours. Listed at $2 an hour on weekdays, $5 flat Saturday and $5 flat Sunday. Leaving and coming back may cost again.</p></div>
+<div><h3>Food rule</h3><p>No BBQ, no seafood. Each area has a few options, so we'll pick once we're there.</p></div>
+</div></div></section>
+</main>
+<footer><p class="in" id="save" role="status"></p></footer>
+<script>
+{
+const $=i=>document.getElementById(i);
+const map=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q+', Savannah, GA');
+const link=(u,t)=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
+
+// every (912) number becomes a tap-to-call link, with the number still readable
+const tel=t=>t.replace(/\((\d{3})\) (\d{3})-(\d{4})/g,(n,a,b,c)=>`<a href="tel:+1${a+b+c}">${n}</a>`);
+
+// scenery: the same avenue of oaks, painted in each day's light
+const sky={fri:'at dawn, with the sun coming up',sat:'in morning mist',sun:'under a full moon',mon:'at sunset'};
+
+const days=[
+{id:'fri',d:'Fri',n:8,date:[2027,0,8],t:'Drive up and laugh',s:'An easy first night. The drive is about 7.5 hours, plus stops.',stops:[
+ {t:'5:00 AM',h:'Leave Naples',p:'Pack snacks and trade off driving.'},
+ {t:'About 12:45 PM',h:'Never Not Goth',p:'Oglethorpe Mall, 7804 Abercorn. A stop on the way in. Listed open 11 to 8 on Fridays.',l:[[map('Never Not Goth 7804 Abercorn St'),'Map']]},
+ {t:'About 1:15 PM',h:'Lunch by the mall',eat:[['deli','Midtown Deli & Bagel Shop','Across from the mall. Casual sandwiches. One listing says it closes at 2, so call first','Midtown Deli and Bagel Shop 7805 Abercorn St'],['chilis','Chili\'s','Across from the mall. Burgers and Tex-Mex','Chili\'s 7805 Abercorn St'],['court','Mall food court','Fastest if we\'re running late','Oglethorpe Mall 7804 Abercorn St']]},
+ {t:'About 2:15 PM',h:'Check in at The Bluff',p:'Hilton lists check-in at 3, so call ahead about an early room: (912) 629-2001. If it isn\'t ready, ask to leave the bags. Park at Robinson Garage, then rest.',l:[[map('The Bluff Savannah 630 W Bay St'),'Hotel map'],[map('Robinson Parking Garage 132 Montgomery St'),'Garage map']]},
+ {t:'4:45 PM',h:'Starland oddities',p:'Take the car, then everything until the show is close by. Graveface Records & Curiosities is at 5 W 40th St and Starland Strange & Bazaar is at 17 W 41st St. Both are listed open until 8 on Fridays.',l:[[map('Graveface Records 5 W 40th St'),'Graveface Records'],[map('Starland Strange and Bazaar 17 W 41st St'),'Starland Strange']]},
+ {t:'6:00 PM',h:'Dinner in Starland',eat:[['bull','Bull Street Taco','Tacos about $5 each, combo about $18. Listed open until 10','Bull Street Taco 1608 Bull St'],['specials','Specials Pizza','New York-style slices. Listed open until at least 11','Specials Pizza 2520 De Soto Ave'],['yard','Starland Yard','Outdoor food trucks, better if it\'s warm. Listed noon to 10','Starland Yard']]},
+ {t:'7:15 PM',h:'Drinks before the show',p:'Pick one. Kava can make you drowsy, so whoever is driving should skip it. Kava House closing times vary by listing, so call (912) 777-0492 that day.',l:[['https://kavahousesav.com/','Kava House site'],['https://www.waterwitchtiki.com/menu/','Water Witch menu']],eat:[['kava','Kava House','1915 Bull St. Kava, teas and snacks. Ask what\'s in each drink','Kava House 1915 Bull St'],['witch','Water Witch Tiki','2220 Bull St. Tiki lounge with non-alcoholic drinks listed around $7. 21+, so bring ID','Water Witch Tiki 2220 Bull St']]},
+ {t:'8:15 PM',h:'Big Awesome Improv Comedy',p:'Front Porch Improv, 210 W Victory Dr. Tickets booked. The show starts at 8:30. Free parking on Barnard and Jefferson.',l:[[map('Front Porch Improv 210 W Victory Dr'),'Map']]}]},
+{id:'sat',d:'Sat',n:9,date:[2027,0,9],t:'Oaks, graves and a night out',s:'The big one. Take the car until late afternoon, then stay downtown on foot.',stops:[
+ {t:'9:00 AM',h:'Forsyth Farmers\' Market',p:'At the south end of Forsyth Park, every Saturday 9 AM to 1 PM. Get breakfast here and see the big white fountain. Leave by 10:15. Worn out from Friday? Skip it and go straight to Wormsloe.',l:[['https://www.forsythfarmersmarket.com/','Market info'],[map('Forsyth Farmers Market Forsyth Park'),'Map']]},
+ {t:'10:45 AM',h:'Wormsloe',p:'The famous avenue of oaks. $12 each plus tax, listed open 9 AM to 4:45 PM. Leave by 12:30 for the cemetery.',l:[[map('Wormsloe State Historic Site 7601 Skidaway Rd'),'Map']]},
+ {t:'1:00 PM',h:'Bonaventure Cemetery tour',p:'330 Bonaventure Rd. Tickets booked. About an hour long. Meet at the Colonial Monument Garden: follow the blue signs inside, and we can drive right up to it. Parking is free. Bring water and good bug spray, and wear shoes for grass and gravel.',l:[['https://www.bonaventurehistorical.org/visit/','Tour info'],[map('Bonaventure Cemetery 330 Bonaventure Rd'),'Map']]},
+ {t:'About 2:15 PM',h:'Lunch near Bonaventure',eat:[['finches','Finches Sandwiches & Sundries','Sandwiches about $11 to $17. Closing times vary from 3 to 8, so call (912) 509-8053','Finches Sandwiches and Sundries Thunderbolt'],['coaches','Coach\'s Corner','Sports bar. Calzone $12, stromboli $13','Coach\'s Corner 3016 E Victory Dr']]},
+ {t:'About 3:45 PM',h:'Ordinary Magic',p:'509 Barnard St. Crystals and magical things. Listed open until 6.',l:[[map('Ordinary Magic 509 Barnard St'),'Map']]},
+ {t:'About 4:30 PM',h:'conjüre, then rest',p:'35 Montgomery St, on the same street as the garage. Listed open noon to 7, but call first: (912) 712-3356.',l:[[map('conjure 35 Montgomery St'),'Map']]},
+ {t:'About 7:00 PM',h:'Dinner downtown',eat:[['toasted','Toasted Barrel','Grilled cheese and live music, right by the garage','Toasted Barrel 150 Montgomery St'],['fiveoaks','Five Oaks at Hotel Indigo','Fried chicken, listed at $20','Hotel Indigo Savannah Historic District'],['treylorsat','Treylor Park','Listed open until 1 AM','Treylor Park 115 E Bay St']]},
+ {t:'About 9:00 PM',h:'Mocktails at Alley Cat Lounge',p:'207 W Broughton Ln, a basement bar down an alley. Ask for the zero-proof drinks. Open 4 PM to 2 AM, first come, first served. Take a $5 Gest Cart back, call or text (912) 813-8510.',l:[['https://www.alleycatsavannah.com/','Website'],[map('Alley Cat Lounge 207 W Broughton Ln'),'Map']]}]},
+{id:'sun',d:'Sun',n:10,date:[2027,0,10],t:'Strange shops and a ghost tour',s:'Out by 10, ghosts after dinner.',stops:[
+ {t:'10:00 AM',h:'Leave the hotel',p:'The shuttle doesn\'t start until 2, so drive over, park once downtown and walk. No breakfast today. Lunch is at 2, so grab a snack at The Paris Market.'},
+ {t:'10:15 AM',h:'Colonial Park Cemetery',p:'200 Abercorn St, listed open from 8 AM. Free.',l:[[map('Colonial Park Cemetery 200 Abercorn St'),'Map']]},
+ {t:'11:00 AM',h:'Downtown shops',p:'Start with The Paris Market (coffee and pastries too), The Olfactory Co. and XIII West York, all listed open from 11. House of Strut and Avalon Exchange open at noon.',l:[[map('House of Strut 20 W State St'),'House of Strut'],[map('The Olfactory Co 15 W York St'),'Olfactory Co.'],[map('XIII West York 13 W York St'),'XIII West York'],[map('Avalon Exchange 20 E Broughton St'),'Avalon Exchange'],[map('The Paris Market 36 W Broughton St'),'Paris Market']]},
+ {t:'2:00 PM',h:'Lunch downtown',eat:[['duck','Little Duck Diner','About $11 to $23 a plate. No reservations until dinner','Little Duck Diner 150 W Saint Julian St'],['collins','The Collins Quarter','About $14 to $22 a plate. Listed open until 3','The Collins Quarter 151 Bull St']]},
+ {t:'3:00 PM',h:'Cathedral Basilica of St. John the Baptist',p:'Self-guided, no ticket needed, $3 each suggested. Sunday visits run 1 to 4:30 PM.',l:[['https://savannahcathedral.org/visit/','Visitor info'],[map('Cathedral Basilica of St. John the Baptist'),'Map']]},
+ {t:'About 3:45 PM',h:'E. Shaver, Bookseller',p:'326 Bull St, a short walk from the Cathedral. A cozy independent bookstore, open noon to 5 on Sundays. Use this address, since there\'s a second store about a mile away.',l:[['https://eshaverbooks.com/','Website'],[map('E. Shaver Bookseller 326 Bull St'),'Map']]},
+ {t:'About 4:30 PM',h:'Rest at the hotel',p:'A break before dinner and ghosts.'},
+ {t:'6:00 PM',h:'Dinner',eat:[['vinnie','Vinnie Van GoGo\'s','Thin-crust pizza, slices listed around $5. Open until 10. Bring cash','Vinnie Van GoGo\'s 317 W Bryan St'],['treylor','Treylor Park','Casual, listed open until 1 AM','Treylor Park 115 E Bay St'],['zunzi','Zunzi\'s','Casual, listed open until 11','Zunzi\'s 236 Drayton St']]},
+ {t:'7:40 PM',h:'Ghosts & Gravestones trolley tour',p:'Simply Savannah Depot, 301 E River St. Tickets booked for 8:00. Check in by 7:40 with the ticket on the phone, since being late can cost us the seats. It runs about 1 hour 20 minutes, with a stop inside the Andrew Low House. The shuttle runs until 10 and Gest Carts until 11:30.',l:[['https://www.ghostsandgravestones.com/savannah','Tour info'],[map('Ghosts and Gravestones 301 E River St'),'Map']]}]},
+{id:'mon',d:'Mon',n:11,date:[2027,0,11],t:'One last curiosity',s:'Breakfast, the museum, then on the road at 3.',stops:[
+ {t:'10:00 AM',h:'Check out',p:'Checkout is by 11. Keep the bags out of sight in the trunk.'},
+ {t:'10:15 AM',h:'Breakfast at Clary\'s Cafe',p:'404 Abercorn St. Old-school diner, breakfasts about $13 to $16. Open 8 AM to 2 PM.',l:[['https://claryscafe.com/','Menu'],[map('Clary\'s Cafe 404 Abercorn St'),'Map']]},
+ {t:'Noon',h:'Graveface Museum',p:'410 E Lower Factors Walk. True crime and oddities. Tickets bought, with no set time, so we can walk in whenever it\'s open. Listed open noon to 5 on Mondays. Show the order email at the door. Allow 1.5 to 2 hours.',l:[['https://gravefacemuseum.com/savannah-tickets','Museum info'],[map('Graveface Museum 410 E Lower Factors Walk'),'Map']]},
+ {t:'2:00 PM',h:'River Street and food for the road',p:'The river is right by the museum. Grab something to go before the drive.',l:[[map('River Street'),'River Street']],eat:[['duck2','Little Duck Diner','Casual diner','Little Duck Diner 150 W Saint Julian St'],['zunzi2','Zunzi\'s','Casual, listed open from 11','Zunzi\'s 236 Drayton St']]},
+ {t:'3:00 PM',h:'Drive home',p:'Back in Naples around 11 PM with stops. Trade off driving and stop if either of us gets sleepy.'}]}
+];
+const todo=[
+ ['improv','Buy improv tickets',`Friday, 8:30 PM, two tickets, $45 total.`],
+ ['bona','Get Bonaventure tour tickets',`Saturday, 1 PM, free. Have the ticket codes ready on the phone.`],
+ ['ghost','Book the ghost trolley',`Sunday, 8 PM, two tickets, $86.80 total.`],
+ ['museum','Buy Graveface Museum tickets',`Two tickets, $59.98 total. Have the order email ready on the phone.`],
+ ['garage','Call Robinson Garage','Confirm the rates and whether coming back costs again. (912) 651-6478'],
+ ['hotel','Ask about early check-in','We\'d arrive around 2:15 Friday and Hilton lists 3. Call (912) 629-2001, and ask about the shuttle too.'],
+ ['weather','Check the forecast','Around January 5. Swap Saturday if it looks wet.']];
+const areas=[
+ ['Downtown',[['House of Strut','20 W State St. Vintage clothes. Sun noon to 5, Mon 11 to 6','House of Strut 20 W State St'],['Avalon Exchange','20 E Broughton St. Vintage, buy, sell and trade. Fri and Sat 11 to 8, Sun noon to 6, Mon 11 to 7','Avalon Exchange 20 E Broughton St'],['The Paris Market','36 W Broughton St. Home decor, gifts and a cafe. Sun 11 to 5, Mon 10 to 6','The Paris Market 36 W Broughton St'],['The Olfactory Co.','15 W York St. Scents. Sun 11 to 5, Mon to Sat 10 to 7','The Olfactory Co 15 W York St'],['XIII West York','13 W York St, next door. Clothing. Same hours','XIII West York 13 W York St'],['conjüre','35 Montgomery St. Macabre and metaphysical. Daily noon to 7, call first','conjure 35 Montgomery St'],['E. Shaver, Bookseller','326 Bull St. Books. Mon to Sat 10:30 to 6, Sun noon to 5','E. Shaver Bookseller 326 Bull St'],['Ordinary Magic','509 Barnard St. Crystals. Sat 11 to 6','Ordinary Magic 509 Barnard St']]],
+ ['Starland',[['Graveface Records & Curiosities','5 W 40th St. Records and oddities. Listed open until 8 on Fridays','Graveface Records 5 W 40th St'],['Starland Strange','Oddities. Fri and Sat noon to 8, Sun noon to 7','Starland Strange']]],
+ ['Oglethorpe Mall',[['Never Not Goth','7804 Abercorn. Fri and Sat 11 to 8, Sun noon to 6','Never Not Goth 7804 Abercorn St']]]];
+const money=[['ghost','Ghost tour','Trolley, two tickets, paid',86.8],['museum','Graveface Museum','Two tickets, paid',59.98],['mock','Drinks','Friday before the show, and Alley Cat',60],['park','Parking','Robinson Garage, high estimate',48],['improv','Improv','Front Porch',45],['worm','Wormsloe','',26],['cath','Cathedral','Suggested donation',6],['extra','Gest Carts','Three $5 rides, plus whatever we tip',15]];
+
+// saved state, shared through the page's database when it is available
+const S={"marks":{"todo-improv":true,"todo-bona":true,"todo-ghost":true,"todo-museum":true,"todo-garage":true},"spent":{"ghost":86.8,"improv":45,"museum":59.98}};
+const KEY='savannah-2027';
+const local=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const say=t=>$('save').textContent=t;
+function put(col,id,v){S[col][id]=v;local();paint()}
+
+function show(id,move){
+  const d=days.find(x=>x.id===id)||days[0];
+  $('tabs').innerHTML=days.map(x=>`<button role="tab" id="t-${x.id}" aria-controls="day" aria-selected="${x===d}" tabindex="${x===d?0:-1}" data-day="${x.id}"><b>${x.d}</b>Jan ${x.n}</button>`).join('');
+  $('day').setAttribute('aria-labelledby','t-'+d.id);
+  $('day').innerHTML=`<h2>${d.t}</h2><p class="lead">${d.s}</p><ol class="stops">`+d.stops.map((s,i)=>`<li id="s-${i}"><time>${s.t}</time><div><h3>${s.h}</h3>${s.p?`<p>${tel(s.p)}</p>`:''}${s.l?`<div class="links">${s.l.map(a=>link(...a)).join('')}</div>`:''}${s.eat?`<ul class="eat">${s.eat.map(e=>`<li><button class="heart" data-heart="${e[0]}" aria-label="Favorite ${e[1]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5 15.5 2.5 12 2.5 8.4A4.9 4.9 0 0 1 12 6.600A4.900 4.900 0 0 1 21.500 8.400C21.500 12 19 15.500 12 20.500Z"/></svg></button><div><b>${e[1]}</b><span>${tel(e[2])}</span></div>${link(map(e[3]),'Map')}</li>`).join('')}</ul>`:''}</div></li>`).join('')+'</ol>';
+  day=d.id;light(d.id);$('art').setAttribute('aria-label','An avenue of oaks hung with Spanish moss, '+sky[d.id]);
+  $('n-days').textContent=`${d.d}, Jan ${d.n}`;document.querySelector('[data-go=days]').href='#'+d.id;
+  paint();
+  if(move){$('t-'+d.id).focus({preventScroll:true});const y=$('daywrap').offsetTop-(innerWidth<760?0:66);if(scrollY>y)scrollTo(0,y)}
+}
+function light(id){
+  let im=$('a-'+id);if(!im){im=new Image();im.id='a-'+id;im.alt='';im.src='img/'+id+'.webp';$('art').append(im)}
+  const on=()=>{if(day===id)for(const i of $('art').children)i.classList.toggle('on',i===im)};im.decode().then(on,on);
+}
+addEventListener('load',()=>setTimeout(()=>days.forEach(d=>{if(!$('a-'+d.id)){const im=new Image();im.id='a-'+d.id;im.alt='';im.src='img/'+d.id+'.webp';$('art').append(im)}}),1200));
+// one view at a time: the days, or one of the other sections
+function view(v){
+  document.querySelectorAll('[data-view]').forEach(e=>e.hidden=e.dataset.view!==v);
+  document.querySelectorAll('[data-go]').forEach(a=>a.dataset.go===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  header.hidden=v!=='days';next();
+}
+const views=['to-do','shops','costs','info'];
+function route(h){if(views.includes(h))view(h);else if(days.some(d=>d.id===h)){show(h);view('days')}else return false;scrollTo(0,0);return true}
+const keep=h=>{try{history.replaceState(null,'','#'+h)}catch{}};
+
+// during the trip, the next stop sits right under the picture
+const mins=t=>{if(t==='Noon')return 720;const[,h,m,p]=t.match(/(\d+):(\d+) (AM|PM)/);return h%12*60+ +m+(p==='PM'?720:0)};
+function next(){
+  const now=new Date(),n=Math.round((new Date(now.getFullYear(),now.getMonth(),now.getDate())-new Date(2027,0,8))/864e5),at=now.getHours()*60+now.getMinutes();
+  document.body.classList.toggle('trip',n>=0&&n<4);
+  let d=days[n],i=d?d.stops.findIndex(s=>mins(s.t)>at):-1,later=false;
+  if(d&&i<0&&days[n+1]){d=days[n+1];i=0;later=true}
+  const box=$('next');box.hidden=header.hidden||i<0;if(i<0)return;
+  const s=d.stops[i],maps=(s.l||[]).filter(a=>a[0].includes('google.com/maps'));
+  box.innerHTML=`<div class="in"><p>${later?'Tomorrow':'Next'}, ${s.t.replace('About','about')}<b>${s.h}</b></p><div>${maps.length===1?link(maps[0][0],'Map'):''}<button data-stop="${d.id} ${i}">${s.eat?'See the options':'See details'}</button></div></div>`;
+}
+const header=document.querySelector('header');let day='fri';
+function paint(){
+  document.querySelectorAll('[data-heart]').forEach(b=>b.setAttribute('aria-pressed',!!S.marks['heart-'+b.dataset.heart]));
+  todo.forEach(t=>$('c-'+t[0]).checked=!!S.marks['todo-'+t[0]]);
+  let sum=0,rest=0;
+  money.forEach(m=>{const v=Number(S.spent[m[0]])||0,i=$('m-'+m[0]);sum+=v;rest+=Math.max(0,m[3]-v);if(i!==document.activeElement)i.value=v||''});
+  const f=n=>(n<0?'-$':'$')+Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
+  const open=todo.filter(t=>!S.marks['todo-'+t[0]]).length;$('n-todo').textContent=open?open+' left':'All done';$('n-costs').textContent=f(Math.round(rest))+' to go';
+  $('spent').textContent=f(sum);$('left').textContent=f(rest);
+}
+
+$('todo').innerHTML=todo.map(t=>`<li><input type="checkbox" id="c-${t[0]}"><div><label for="c-${t[0]}">${t[1]}</label><p>${tel(t[2])}</p></div></li>`).join('');
+$('areas').innerHTML=areas.map(a=>`<div><h3>${a[0]}</h3><ul>${a[1].map(s=>`<li>${link(map(s[2]),s[0])}<p>${s[1]}</p></li>`).join('')}</ul></div>`).join('');
+$('n-shops').textContent=areas.reduce((n,a)=>n+a[1].length,0)+' spots';
+$('rows').innerHTML=money.map(m=>`<div class="row"><div>${m[1]}${m[2]?`<small>${m[2]}</small>`:''}</div><b>$${m[3]}</b><label>$<input id="m-${m[0]}" type="number" inputmode="decimal" min="0" step="any" aria-label="Spent on ${m[1]}"></label></div>`).join('');
+
+const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+const until=Math.round((new Date(2027,0,8)-today)/864e5);
+$('count').textContent=until>1?until+' days to go.':until===1?'We leave tomorrow.':until>-4?`Day ${1-until} of 4.`:'What a weekend.';
+route(location.hash.slice(1))||route(until<=0&&until>-4?days[-until].id:'fri');
+setInterval(next,30000);document.addEventListener('visibilitychange',next);
+
+document.querySelector('.main').addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(a){e.preventDefault();const h=a.dataset.go==='days'?day:a.dataset.go;route(h);keep(h)}});
+$('next').addEventListener('click',e=>{const b=e.target.closest('[data-stop]');if(b){const[d,i]=b.dataset.stop.split(' ');show(d);keep(d);$('s-'+i).scrollIntoView()}});
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-day]');if(b){show(b.dataset.day,true);keep(b.dataset.day)}});
+$('tabs').addEventListener('keydown',e=>{const s={ArrowRight:1,ArrowLeft:-1}[e.key];if(!s)return;const i=days.findIndex(d=>'t-'+d.id===document.activeElement.id);if(i>=0){e.preventDefault();show(days[(i+s+4)%4].id,true)}});
+addEventListener('hashchange',()=>route(location.hash.slice(1)));
+$('day').addEventListener('click',e=>{const b=e.target.closest('[data-heart]');if(b){const k='heart-'+b.dataset.heart;put('marks',k,!S.marks[k])}});
+$('todo').addEventListener('change',e=>put('marks','todo-'+e.target.id.slice(2),e.target.checked));
+$('rows').addEventListener('change',e=>put('spent',e.target.id.slice(2),Math.max(0,Number(e.target.value)||0)));
+
+const offline=()=>{try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');for(const c of ['marks','spent'])S[c]={...S[c],...o[c]}}catch{}say('Ticks, hearts and spending are saved on this phone.');paint()};
+offline();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+}
+</script>
+</body>
+</html>
